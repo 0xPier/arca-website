@@ -312,6 +312,17 @@
       font-size: 8.5pt;
       color: var(--muted);
     }
+    pre.system {
+      font-family: var(--body);
+      font-size: 9pt;
+      line-height: 1.45;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 4mm 5mm;
+      margin: 5mm 0 7mm;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+    }
   </style>
 </head>
 <body>
@@ -323,7 +334,7 @@
       <div class="cover-brand">Arca</div>
       <div class="cover-eyebrow">Guida pratica</div>
       <h1>AI sul lavoro vero</h1>
-      <p class="cover-sub">Dove l'AI taglia ore sul lavoro di ogni giorno — per studi, agenzie e freelancers.</p>
+      <p class="cover-sub">Come costruire un flusso AI per un lavoro che rifai ogni settimana.</p>
     </div>
     <div class="cover-meta">
       <div>
@@ -331,8 +342,7 @@
         Ebook · arca-ai.it
       </div>
       <div style="text-align:right">
-        Otto capitoli<br>
-        Esercizi · checklist · template
+        Template · skill · 7 giorni
       </div>
     </div>
   </section>
@@ -343,385 +353,121 @@
   <section class="toc">
     <h2>Indice</h2>
     <ol>
-      <li><span class="num">00</span><span class="title">A chi è rivolta</span></li>
-      <li><span class="num">01</span><span class="title">Il problema non è lo strumento</span></li>
-      <li><span class="num">02</span><span class="title">Dove si perde tempo</span></li>
-      <li><span class="num">03</span><span class="title">Un caso solo: alto rendimento, basso rischio</span></li>
-      <li><span class="num">04</span><span class="title">Skill riutilizzabili</span></li>
-      <li><span class="num">05</span><span class="title">Il team impara sul lavoro vero</span></li>
-      <li><span class="num">06</span><span class="title">Cloud, locale, privacy</span></li>
-      <li><span class="num">07</span><span class="title">Checklist di partenza (7 giorni)</span></li>
-      <li><span class="num">08</span><span class="title">Consultazione 1:1</span></li>
+      <li><span class="num">00</span><span class="title">A chi serve</span></li>
+      <li><span class="num">01</span><span class="title">Il problema</span></li>
+      <li><span class="num">02</span><span class="title">Scegli il lavoro giusto</span></li>
+      <li><span class="num">03</span><span class="title">Disegna il flusso</span></li>
+      <li><span class="num">04</span><span class="title">Scrivi il motore</span></li>
+      <li><span class="num">05</span><span class="title">Mettilo in team</span></li>
+      <li><span class="num">06</span><span class="title">Cloud o locale</span></li>
+      <li><span class="num">07</span><span class="title">Sette giorni</span></li>
+      <li><span class="num">08</span><span class="title">Aiuto</span></li>
+      <li><span class="num">A</span><span class="title">Appendice — template motore</span></li>
     </ol>
   </section>
 
   <!-- INTRO -->
   <section class="chapter" style="page-break-before: auto;">
     <div class="chapter-num">Introduzione</div>
-    <h2>A chi è rivolta questa guida</h2>
-    <p>Questa guida è per chi lavora in uno studio creativo, in un'agenzia, in una startup early-stage o come freelancer — e sta valutando o già usando l'AI nel flusso di lavoro.</p>
-    <p>Non è per studi professionali tradizionali in cerca di un “assistente generico”. È per chi ha lavoro concreto da consegnare: brief, proposte, mail ai clienti, presentazioni, report, preventivi, revisioni.</p>
-    <p>Alla fine avrai:</p>
-    <ul>
-      <li>una mappa di dove perdi tempo davvero;</li>
-      <li>un solo caso da affrontare per primo;</li>
-      <li>un modo per costruire pezzi riutilizzabili (skill), non chat una tantum;</li>
-      <li>criteri chiari su cloud vs locale;</li>
-      <li>una checklist di sette giorni.</li>
-    </ul>
-    <p>Niente case study inventati. Niente promesse di “10× produttività”. Solo un metodo operativo che puoi applicare subito.</p>
+    <h2>In una riga</h2>
+    <p>Hai un lavoro ripetitivo (proposta, brief, mail, report). Ogni volta riparti da zero con ChatGPT. Questa guida ti fa uscire con <strong>un flusso fisso</strong> che il team riusa.</p>
   </section>
 
-  <!-- CH 1 -->
   <section class="chapter">
     <div class="chapter-num">Capitolo 01</div>
-    <h2>Il problema non è lo strumento</h2>
-    <p>La maggior parte dei team non ha un problema di “quale modello scegliere”. Ha un problema di <strong>dove</strong> usare l'AI.</p>
-    <p>Apri ChatGPT, Claude o un altro strumento. Scrivi un prompt. Copi. Incolli. Ripeti. Funziona — a tratti. Poi arriva un brief diverso, un cliente diverso, una deadline stretta, e torni a fare tutto a mano.</p>
-    <p>Tre pattern tipici:</p>
-    <ol>
-      <li><strong>Esperimenti sparsi.</strong> Ognuno usa l'AI a modo suo. Nessuno condivide cosa funziona. Il vantaggio resta personale, non di team.</li>
-      <li><strong>Documenti che nessuno riapre.</strong> Dieci idee “da esplorare” in un Notion. Zero lavoro più veloce la settimana dopo.</li>
-      <li><strong>Dipendenza da una persona.</strong> Una sola persona “sa fare i prompt”. Quando non c'è, il team torna indietro.</li>
-    </ol>
-    <p>L'AI rende di più quando smette di essere un trucco individuale e diventa <strong>parte del processo</strong>: sullo stesso tipo di lavoro, con istruzioni chiare, con un modo per controllare il risultato.</p>
-    <p>Arca parte da qui: non dallo strumento, dal tempo che perdi.</p>
-    <div class="callout">
-      <div class="label">Da fare ora</div>
-      <ul>
-        <li>Elenca tre attività che rifai ogni settimana (mail, proposte, report, brief, slide…).</li>
-        <li>Per ciascuna: quanto tempo ci metti? Chi la fa? Cosa è sempre uguale e cosa cambia?</li>
-        <li>Cerchia quella dove la parte ripetitiva è più grande della parte creativa.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- CH 2 -->
-  <section class="chapter">
-    <div class="chapter-num">Capitolo 02</div>
-    <h2>Dove si perde tempo</h2>
-    <p>Prima di “adottare l'AI”, mappa una settimana tipo. Non serve un workshop di due mesi: bastano occhi aperti e appunti onesti.</p>
-
-    <h3>Cosa osservare</h3>
-    <ul>
-      <li><strong>Mail e messaggi</strong> — risposte tipo, follow-up, briefing al cliente</li>
-      <li><strong>Documenti</strong> — proposte, preventivi, report, verbali</li>
-      <li><strong>Riunioni</strong> — prep, note, sintesi, next step</li>
-      <li><strong>Asset ripetitivi</strong> — slide template, moodboard note, checklist di delivery</li>
-      <li><strong>Passaggi di mano</strong> — “aspetto che X mi mandi il testo”, “rifaccio il brief”</li>
-    </ul>
-
-    <h3>Domande utili</h3>
-    <ol>
-      <li>Quante volte la facciamo al mese?</li>
-      <li>Quanto è standardizzabile (stessa struttura, stessi campi, stesso tono)?</li>
-      <li>Quanto costa sbagliare?</li>
-      <li>I dati possono uscire dallo studio?</li>
-    </ol>
-
-    <h3>Dove l'AI di solito rende</h3>
-    <ul>
-      <li>Bozze di mail e risposte a clienti su casi ricorrenti</li>
-      <li>Prima stesura di brief, proposte e preventivi da note sparse</li>
-      <li>Riassunti di call e elenco azioni</li>
-      <li>Appunti grezzi → slide o report strutturati</li>
-      <li>Controlli di completezza (“manca il budget? la deadline?”)</li>
-    </ul>
-
-    <h3>Dove di solito non rende</h3>
-    <ul>
-      <li>Decisioni strategiche senza contesto scritto</li>
-      <li>Lavoro creativo “di firma” senza brief e vincoli</li>
-      <li>Output che devono essere perfetti al primo colpo, senza revisione</li>
-    </ul>
-
-    <div class="callout">
-      <div class="label">Esercizio — mappa in 45 minuti</div>
-      <ol>
-        <li>Prendi calendario e mail degli ultimi 5 giorni lavorativi.</li>
-        <li>Segna ogni blocco ripetitivo (anche 20 minuti contano).</li>
-        <li>Ordina per: frequenza × tempo × ripetitività.</li>
-        <li>Tieni solo le prime tre voci. Il resto aspetta.</li>
-      </ol>
-    </div>
-    <p>Esci da questo capitolo con una lista corta, non con un manifesto sull'AI.</p>
-  </section>
-
-  <!-- CH 3 -->
-  <section class="chapter">
-    <div class="chapter-num">Capitolo 03</div>
-    <h2>Un caso solo: alto rendimento, basso rischio</h2>
-    <p>Meglio un lavoro davvero più veloce di dieci idee in un documento che nessuno riapre.</p>
-    <p>Scegli <strong>un solo caso</strong> con questa griglia:</p>
+    <h2>Chat sparsa vs sistema</h2>
+    <p><strong>Chat sparsa:</strong> apri uno strumento, scrivi, copi, incolli. Funziona oggi. Domani un'altra persona, un altro prompt.</p>
+    <p><strong>Sistema:</strong> stesso processo, stessi input, stessi passaggi, stesso formato di uscita.</p>
     <table>
-      <thead>
-        <tr><th>Criterio</th><th>Buono</th><th>Da evitare per il primo caso</th></tr>
-      </thead>
+      <thead><tr><th>Pezzo</th><th>Domanda</th></tr></thead>
       <tbody>
-        <tr><td>Frequenza</td><td>Almeno 1–2 volte a settimana</td><td>Una tantum all'anno</td></tr>
-        <tr><td>Ripetitività</td><td>Struttura stabile</td><td>Ogni volta è un pezzo unico</td></tr>
-        <tr><td>Rischio errore</td><td>Revisione umana facile</td><td>Conseguenze gravi se sbagli</td></tr>
-        <tr><td>Dati</td><td>Poco sensibili o anonimizzabili</td><td>Segreti di cliente senza policy</td></tr>
-        <tr><td>Owner</td><td>C'è chi lo fa e chi lo revisiona</td><td>Nessuno “possiede” il processo</td></tr>
+        <tr><td>Trigger</td><td>Cosa lo fa partire?</td></tr>
+        <tr><td>Input</td><td>Cosa serve prima di iniziare?</td></tr>
+        <tr><td>Passaggi</td><td>Cosa fa l'AI, in che ordine?</td></tr>
+        <tr><td>Output</td><td>Formato fisso di uscita</td></tr>
+        <tr><td>Revisione</td><td>Chi controlla cosa, prima che esca?</td></tr>
       </tbody>
     </table>
-
-    <h3>Esempi tipici</h3>
-    <ul>
-      <li>Risposta standard a richiesta di preventivo / disponibilità</li>
-      <li>Prima bozza di proposta da brief + note call</li>
-      <li>Report settimanale interno da elenco task</li>
-      <li>Sintesi call cliente → next step in formato fisso</li>
-    </ul>
-
-    <h3>Definisci il caso in una frase</h3>
-    <blockquote>
-      <p>“Quando [evento], produciamo [output] in [formato], partendo da [input], e una persona controlla [cosa] prima di [invio / pubblicazione].”</p>
-    </blockquote>
-    <p>Esempio:</p>
-    <blockquote>
-      <p>“Quando arriva una richiesta di progetto, produciamo una bozza di proposta in Google Doc, partendo da brief + note call, e un account controlla toni, prezzi e scadenze prima di inviarla.”</p>
-    </blockquote>
-    <p>Se non riesci a riempire il template, il caso non è ancora abbastanza concreto.</p>
-
     <div class="callout">
       <div class="label">Da fare ora</div>
       <ul>
-        <li>Scrivi il tuo caso in una frase col template sopra.</li>
-        <li>Definisci “fatto”: cosa deve esserci nell'output.</li>
-        <li>Definisci “revisione”: chi guarda cosa, in quanti minuti.</li>
+        <li>Scegli un processo che rifai 1–2 volte a settimana.</li>
+        <li>Scrivi i cinque pezzi sopra — anche a metà.</li>
       </ul>
     </div>
   </section>
 
-  <!-- CH 4 -->
+  <section class="chapter">
+    <div class="chapter-num">Capitolo 02</div>
+    <h2>Scegli il processo giusto</h2>
+    <p>Candidati tipici: proposta da call, brief da messaggi, mail cliente ricorrente, report settimanale, sintesi call.</p>
+    <p><strong>Esercizio (30 min):</strong> elenca 5 processi ripetitivi della scorsa settimana; per ciascuno frequenza, minuti, quanto è uguale ogni volta; tieni <strong>uno solo</strong>.</p>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter-num">Capitolo 03</div>
+    <h2>Progetta il sistema</h2>
+    <pre class="system">TRIGGER: Quando [evento]…
+INPUT: Servono [campi / file / note]…
+PASSAGGI: 1. … 2. … 3. …
+OUTPUT: [formato] con sezioni [A, B, C]…
+REVISIONE: [persona] controlla [cosa] in [minuti]…
+FATTO QUANDO: [condizione chiara]</pre>
+    <p>Esempio — <strong>Proposta da call:</strong> trigger = call conclusa; input = note + brief mail; output = Doc con template studio; revisione = account su prezzi e toni, 15 min.</p>
+  </section>
+
   <section class="chapter">
     <div class="chapter-num">Capitolo 04</div>
-    <h2>Skill riutilizzabili</h2>
-    <p>Una chat aperta non è un sistema. Una <strong>skill</strong> sì: istruzioni, esempi, formato di uscita e criteri di qualità che puoi riusare.</p>
-
-    <h3>Cosa mette una skill</h3>
-    <ol>
-      <li><strong>Ruolo e contesto</strong> — per chi stai scrivendo, tono dello studio</li>
-      <li><strong>Input attesi</strong> — campi, note, vincoli</li>
-      <li><strong>Passi</strong> — prima struttura, poi testo, poi check</li>
-      <li><strong>Formato output</strong> — titoli, sezioni, lunghezza, lingua</li>
-      <li><strong>Controlli</strong> — checklist di qualità</li>
-      <li><strong>Esempio buono</strong> — un pezzo reale (anonimizzato) di come “si fa da voi”</li>
-    </ol>
-
-    <h3>Quattro skill di partenza</h3>
-
-    <div class="skill-block">
-      <h4>1. Mail tipo al cliente</h4>
-      <ul>
-        <li>Input: motivo, fatti, tono (neutro / caldo / fermo), CTA</li>
-        <li>Output: oggetto + corpo + variante più corta</li>
-        <li>Check: niente promesse non approvate; data e next step chiari</li>
-      </ul>
-    </div>
-    <div class="skill-block">
-      <h4>2. Brief interno</h4>
-      <ul>
-        <li>Input: note call / messaggi / link</li>
-        <li>Output: obiettivo, audience, deliverable, vincoli, open questions</li>
-        <li>Check: manca budget? deadline? referenze?</li>
-      </ul>
-    </div>
-    <div class="skill-block">
-      <h4>3. Preventivo / proposta — prima bozza</h4>
-      <ul>
-        <li>Input: scope, fasi, esclusioni, ipotesi</li>
-        <li>Output: struttura fissa dello studio</li>
-        <li>Check: prezzi e tempi li mette sempre un umano</li>
-      </ul>
-    </div>
-    <div class="skill-block">
-      <h4>4. Report del lunedì (o del venerdì)</h4>
-      <ul>
-        <li>Input: elenco fatti della settimana</li>
-        <li>Output: fatto / in corso / bloccato / next week</li>
-        <li>Check: niente narrativa inutile; solo decisioni e owner</li>
-      </ul>
-    </div>
-
-    <h3>Come costruirla</h3>
-    <ol>
-      <li>Prendi 2–3 esempi reali di “come lo fate già bene”.</li>
-      <li>Estrai la struttura comune.</li>
-      <li>Scrivi le istruzioni come se le leggesse un collega nuovo.</li>
-      <li>Provala su un caso vero. Annota dove sbaglia.</li>
-      <li>Aggiorna finché la bozza è “80% pronta” e la revisione è corta.</li>
-    </ol>
-    <p><strong>Regola d'oro:</strong> se ogni volta riscrivi il prompt da zero, non hai ancora una skill. Hai una chat.</p>
-
-    <div class="callout">
-      <div class="label">Da fare ora</div>
-      <ul>
-        <li>Scegli una delle quattro skill (o la tua equivalente).</li>
-        <li>Scrivi una pagina di istruzioni + 5 controlli qualità.</li>
-        <li>Salvala dove il team la trova — un posto solo.</li>
-      </ul>
-    </div>
+    <h2>Costruisci il motore (skill)</h2>
+    <p>Il motore è un blocco di istruzioni riutilizzabili: contesto, input obbligatori, passi, formato output, controlli, esempio buono anonimizzato.</p>
+    <p><strong>Regola:</strong> prezzi, promesse legali, date vincolanti — sempre umano.</p>
+    <p>Itera: caso reale → annota errori → aggiorna istruzioni → bozza ~80%, revisione &lt; 20 min.</p>
   </section>
 
-  <!-- CH 5 -->
   <section class="chapter">
     <div class="chapter-num">Capitolo 05</div>
-    <h2>Il team impara sul lavoro vero</h2>
-    <p>La formazione che funziona non è un webinar sull'“AI in generale”. È: <strong>stesso caso, lavoro reale, revisione insieme</strong>.</p>
-
-    <h3>Formato minimo</h3>
+    <h2>Metti il sistema in produzione</h2>
     <ol>
-      <li><strong>Mostra il caso</strong> — input e output atteso</li>
-      <li><strong>Usa la skill</strong> — tutti sullo stesso esempio</li>
-      <li><strong>Confronta</strong> — cosa è buono, cosa no, perché</li>
-      <li><strong>Regola la skill</strong> — una modifica concreta</li>
-      <li><strong>Assegna</strong> — la prossima volta lo fa chi di competenza</li>
+      <li>Mostra il flusso (10 min, niente teoria LLM)</li>
+      <li>Facciamolo insieme su un caso reale</li>
+      <li>Confronto e aggiornamento skill</li>
+      <li>Regola operativa: “Da oggi passa da qui”</li>
+      <li>Owner che aggiorna la skill quando il processo cambia</li>
     </ol>
-
-    <h3>Cosa insegnare</h3>
-    <ul>
-      <li>Come riempire gli input senza scaricare tutto il contesto a casaccio</li>
-      <li>Come leggere l'output con sospetto utile (toni, numeri, promesse)</li>
-      <li>Quando buttare via e rifare vs quando editare</li>
-      <li>Dove vive la skill e chi può aggiornarla</li>
-    </ul>
-
-    <h3>Cosa evitare</h3>
-    <ul>
-      <li>Sessioni lunghe di teoria su “cos'è un LLM”</li>
-      <li>Dieci tool in un pomeriggio</li>
-      <li>Lasciare che solo una persona “faccia i prompt” per tutti</li>
-    </ul>
-    <p>L'obiettivo: <strong>dopo un periodo breve, il team va più veloce — e da solo</strong>.</p>
-
-    <div class="callout">
-      <div class="label">Da fare ora</div>
-      <ul>
-        <li>Prenota 45 minuti con chi fa davvero il lavoro del caso scelto.</li>
-        <li>Portate un caso reale. Usate la skill. Aggiornate le istruzioni prima di chiudere.</li>
-      </ul>
-    </div>
   </section>
 
-  <!-- CH 6 -->
   <section class="chapter">
     <div class="chapter-num">Capitolo 06</div>
-    <h2>Cloud, locale, privacy</h2>
-    <p>Non serve complessità per dimostrare serietà. Serve la scelta giusta per i dati che gestisci.</p>
-
-    <h3>Quando il cloud va bene</h3>
-    <ul>
-      <li>Input anonimizzati o poco sensibili</li>
-      <li>Bozze interne che qualcuno revisiona sempre</li>
-      <li>Velocità e aggiornamento modello contano più del controllo infrastrutturale</li>
-      <li>Il team è piccolo e non vuole gestire server</li>
-    </ul>
-
-    <h3>Quando valutare locale o privato</h3>
-    <ul>
-      <li>Brief, nomi, cifre o documenti che non possono uscire</li>
-      <li>Policy cliente / NDA che limitano fornitori esterni</li>
-      <li>Vincoli di rete o controllo interno forte</li>
-    </ul>
-
-    <h3>Domande pratiche</h3>
-    <ol>
-      <li>I prompt contengono dati di cliente identificabili?</li>
-      <li>Esiste una policy scritta su dove possono andare i dati?</li>
-      <li>Il vantaggio del caso resta anche se anonimizzi i nomi?</li>
-      <li>Qualcuno in team sa (o vuole) gestire un setup locale?</li>
-    </ol>
-    <p>Se anonimizzare basta, resta sul cloud e parti prima. Se i dati non possono uscire, pianifica locale — ma non usarlo come scusa per non scegliere un caso semplice.</p>
-
-    <div class="callout">
-      <div class="label">Da fare ora</div>
-      <ul>
-        <li>Per il tuo caso del Cap. 3, rispondi alle quattro domande.</li>
-        <li>Scrivi una riga di policy: “Per questo tipo di lavoro, usiamo X; i dati Y non vanno in Z.”</li>
-      </ul>
-    </div>
+    <h2>Dove gira il sistema</h2>
+    <p><strong>Cloud</strong> se input anonimizzabili e bozze sempre revisionate.</p>
+    <p><strong>Locale / privato</strong> se brief, nomi o cifre non possono uscire, o NDA lo impongono.</p>
+    <p>Policy in una riga: “Per [processo X] usiamo [tool Y]; i dati [Z] non entrano in prompt.”</p>
   </section>
 
-  <!-- CH 7 -->
   <section class="chapter">
     <div class="chapter-num">Capitolo 07</div>
-    <h2>Checklist di partenza — 7 giorni</h2>
-    <p>Usa questa sequenza. Se salti giorni, riprendi dal primo incompleto — non accumulare parallelismo.</p>
-
-    <div class="check-day">
-      <h4>Giorno 1 — Mappa</h4>
-      <ul>
-        <li>Lista delle attività ripetitive (Cap. 2)</li>
-        <li>Top 3 ordinate</li>
-      </ul>
-    </div>
-    <div class="check-day">
-      <h4>Giorno 2 — Caso</h4>
-      <ul>
-        <li>Un solo caso in una frase (template Cap. 3)</li>
-        <li>Definizione di “fatto” e “revisione”</li>
-      </ul>
-    </div>
-    <div class="check-day">
-      <h4>Giorno 3 — Materiale</h4>
-      <ul>
-        <li>2–3 esempi reali anonimizzati di output buoni</li>
-        <li>Struttura comune estratta</li>
-      </ul>
-    </div>
-    <div class="check-day">
-      <h4>Giorno 4 — Skill v1</h4>
-      <ul>
-        <li>Istruzioni scritte (ruolo, input, passi, formato, check)</li>
-        <li>Salvate in un posto condiviso</li>
-      </ul>
-    </div>
-    <div class="check-day">
-      <h4>Giorno 5 — Prova vera</h4>
-      <ul>
-        <li>Un caso reale passato dalla skill</li>
-        <li>Note su errori / mancanze</li>
-      </ul>
-    </div>
-    <div class="check-day">
-      <h4>Giorno 6 — Skill v2 + persona</h4>
-      <ul>
-        <li>Istruzioni aggiornate</li>
-        <li>Una seconda persona del team la usa senza aiuto</li>
-      </ul>
-    </div>
-    <div class="check-day">
-      <h4>Giorno 7 — Ritmo</h4>
-      <ul>
-        <li>Regola: da oggi, quel tipo di lavoro passa dalla skill</li>
-        <li>15 minuti fissati la settimana prossima per aggiustare istruzioni</li>
-      </ul>
-    </div>
-    <p>Se al giorno 7 il team ha <strong>un</strong> flusso più veloce e condiviso, hai già più valore di un mese di esperimenti sparsi.</p>
+    <h2>Sette giorni: un sistema live</h2>
+    <table>
+      <thead><tr><th>Giorno</th><th>Azione</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Scegli il processo</td></tr>
+        <tr><td>2</td><td>Compila template sistema</td></tr>
+        <tr><td>3</td><td>2–3 output buoni passati (anonimizzati)</td></tr>
+        <tr><td>4</td><td>Skill v1 in posto condiviso</td></tr>
+        <tr><td>5</td><td>Caso reale + note errori</td></tr>
+        <tr><td>6</td><td>Skill v2 + seconda persona prova da sola</td></tr>
+        <tr><td>7</td><td>Regola operativa attiva + 15 min review settimana dopo</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Fatto =</strong> quel tipo di lavoro passa dal sistema, non da chat aperta.</p>
   </section>
 
-  <!-- CH 8 + CLOSING -->
   <section class="chapter closing">
     <div class="chapter-num">Capitolo 08</div>
-    <h2>Se vuoi andare oltre</h2>
-    <p>Questa guida ti lascia un metodo. A volte serve qualcuno che lo applichi sul tuo stack reale: tool che usate già, vincoli sui dati, priorità del team, skill da scrivere insieme.</p>
-
-    <div class="booking">
-      <h3>Consultazione 1:1</h3>
-      <p>Non è una call commerciale gratuita. È una sessione di lavoro: si parte da come operate oggi, si sceglie (o si raffina) un caso, si esce con passi concreti.</p>
-      <div class="meta">[CONSULT LENGTH] · [CONSULT PRICE]</div>
-      <p>Prenota: <a href="[BOOKING LINK]">[BOOKING LINK]</a></p>
-    </div>
-
-    <p style="margin-top: 10mm;">L'AI sul lavoro vero non è un catalogo di tool. È disciplina: trovare dove si perde tempo, scegliere un caso, costruire skill, formare chi fa il lavoro, rispettare i dati.</p>
-    <p>Parti piccoli. Misura in ore risparmiate e in bozze che passano la revisione al primo giro. Poi allarga.</p>
-
-    <div class="colophon">
-      Arca · arca-ai.it · info@arca-ai.it<br>
-      Domande operative: WhatsApp o email. Per applicare il metodo sul vostro flusso, la consultazione è il canale giusto.
-    </div>
+    <h2>Aiuto</h2>
+    <p>Questa guida basta per partire da soli. Per costruirlo sul tuo stack con qualcuno: <strong>info@arca-ai.it</strong> o WhatsApp (su arca-ai.it).</p>
+    <p style="margin-top: 8mm;">Un flusso AI non è un catalogo di tool. È un lavoro ripetitivo con regole chiare — e un team che le segue.</p>
+    <div class="colophon">Arca · arca-ai.it</div>
   </section>
 
   </div>

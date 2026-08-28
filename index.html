@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arca</title>
-  <meta name="description" content="Ebook e consultazione 1:1: dove l'AI taglia ore sul lavoro di ogni giorno. Per studi, agenzie, startup e freelancers.">
+  <meta name="description" content="Guida pratica (30€): costruisci un flusso AI ripetibile per un lavoro che rifai ogni settimana — proposte, brief, mail, report. PDF immediato.">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Arca">
   <meta property="og:title" content="Arca">
-  <meta property="og:description" content="AI sul lavoro vero — ebook e consultazione 1:1 per studi, agenzie e freelancers.">
+  <meta property="og:description" content="Stesso lavoro ogni settimana? Costruisci un flusso AI che il team riusa. Guida PDF, 30€.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://arca-ai.it/">
   <meta property="og:image" content="https://arca-ai.it/logo.png">
@@ -315,10 +315,52 @@
       font-weight: 500;
       color: var(--ink);
     }
-    .upsell-meta em {
-      font-style: normal;
+    /* What you get */
+    .gets {
+      margin-top: 32px;
+      list-style: none;
+      padding: 0;
+      max-width: 34rem;
+    }
+    .gets li {
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .gets li:last-child { border-bottom: 1px solid var(--line); }
+    .gets strong { color: var(--navy); display: block; margin-bottom: 2px; }
+
+    .flow {
+      margin-top: 36px;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 36rem;
+      line-height: 1.65;
+    }
+    .flow strong { color: var(--navy); }
+    .flow .pipe {
+      display: block;
+      margin: 10px 0;
+      font-family: var(--display);
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
       color: var(--gold-dark);
-      margin-right: 6px;
+    }
+
+    .help-line {
+      margin-top: 40px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 40ch;
+    }
+    .help-line a {
+      color: var(--navy);
+      border-bottom: 1px solid var(--gold);
     }
 
     /* Metodo — hairline rows, not cards */
@@ -453,8 +495,7 @@
         Arca
       </a>
       <nav class="nav" aria-label="Navigazione">
-        <a href="#offerta">Ebook</a>
-        <a href="#metodo">Metodo</a>
+        <a href="#offerta">La guida</a>
         <a href="mailto:info@arca-ai.it">Contatti</a>
       </nav>
     </div>
@@ -464,105 +505,54 @@
     <section class="hero">
       <div class="hero-mark" id="heroMark" aria-hidden="true">ARCA</div>
       <div class="container hero-inner">
-        <p class="eyebrow">Studi · agenzie · startup · freelancers</p>
-        <h1>Meno ore sul lavoro ripetitivo.</h1>
-        <p class="lead">Una guida concreta su dove l'AI vale — e una sessione 1:1 se vuoi applicarla al tuo flusso.</p>
+        <p class="eyebrow">Arca</p>
+        <h1>Stesso lavoro ogni settimana. Stesso flusso, ogni volta.</h1>
+        <p class="lead">Una guida per costruire un processo AI che il team riusa — proposte, brief, mail, report. Niente prompt riscritti da zero.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#offerta">Prendi l'ebook</a>
-          <a class="btn btn-ghost" href="#metodo">Come funziona</a>
+          <a class="btn btn-primary" href="/api/checkout">Acquista — 30&nbsp;€</a>
+          <a class="btn btn-ghost" href="#offerta">Cosa c'è dentro</a>
         </div>
       </div>
     </section>
 
     <div class="container">
-      <p class="quiet-line">Niente slide. Un caso alla volta, skill che restano al team.</p>
+      <p class="quiet-line">ChatGPT aperto in un tab non è un processo. Serve un flusso fisso che tutti sanno usare.</p>
     </div>
 
     <section class="section" id="offerta">
       <div class="container">
-        <div class="section-label">Ebook</div>
+        <div class="section-label">La guida</div>
         <h2>AI sul lavoro vero</h2>
-        <p class="section-copy">Dove taglia ore, come scegliere un solo caso, come lasciare autonomia al team — senza dipendere da un consulente.</p>
+        <p class="section-copy">PDF subito dopo il pagamento. Ti porta da “ognuno prompta a modo suo” a un flusso condiviso, in una settimana.</p>
 
-        <div class="offer-block">
-          <p class="offer-title">Dentro la guida</p>
-          <p class="offer-lead">Otto capitoli operativi. Esercizi, template, checklist di sette giorni.</p>
-          <ol class="chapters">
-            <li><span class="n">01</span> Il problema non è lo strumento</li>
-            <li><span class="n">02</span> Dove si perde tempo</li>
-            <li><span class="n">03</span> Un caso solo, alto rendimento</li>
-            <li><span class="n">04</span> Skill: mail, brief, preventivo, report</li>
-            <li><span class="n">05</span> Il team impara sul lavoro vero</li>
-            <li><span class="n">06</span> Cloud, locale, privacy</li>
-            <li><span class="n">07</span> Checklist in 7 giorni</li>
-            <li><span class="n">08</span> Consultazione 1:1</li>
-          </ol>
-          <div class="buy-row">
-            <div class="price"><span>Prezzo</span>30&nbsp;€</div>
-            <a class="btn btn-gold" href="/api/checkout">Acquista</a>
-          </div>
+        <ul class="gets">
+          <li><strong>Il quadro</strong>Come passare da chat sparsa a un processo con trigger, input, passaggi e revisione.</li>
+          <li><strong>Template</strong>Schema da compilare sul tuo lavoro — copiabile nel PDF.</li>
+          <li><strong>Esempio completo</strong>Flusso “proposta da call”: note → bozza Doc → controllo umano.</li>
+          <li><strong>Checklist 7 giorni</strong>Un processo live, non dieci idee in un Notion.</li>
+        </ul>
+
+        <div class="flow" aria-label="Esempio di flusso">
+          <strong>Esempio — proposta dopo una call</strong>
+          <span class="pipe">Call finita → note + brief mail → bozza con struttura fissa → account controlla prezzi e toni → invio</span>
+          Stesso schema ogni volta. L'AI fa la parte ripetitiva; tu controlli ciò che conta.
         </div>
 
-        <aside class="upsell" aria-label="Consultazione">
-          <div>
-            <div class="section-label">Dopo</div>
-            <h3>Consultazione 1:1</h3>
-            <p>Sessione sul tuo flusso: caso, skill, dati. A pagamento, su prenotazione — non una call commerciale.</p>
-            <div class="upsell-meta">
-              <span><em>Durata</em>[CONSULT LENGTH]</span>
-              <span><em>Prezzo</em>[CONSULT PRICE]</span>
-            </div>
-          </div>
-          <a class="btn btn-primary" href="[BOOKING LINK]" target="_blank" rel="noreferrer">Prenota</a>
-        </aside>
-      </div>
-    </section>
+        <div class="buy-row">
+          <div class="price"><span>PDF · download immediato</span>30&nbsp;€</div>
+          <a class="btn btn-gold" href="/api/checkout">Acquista</a>
+        </div>
 
-    <section class="section" id="metodo">
-      <div class="container">
-        <div class="section-label">Metodo</div>
-        <h2>Quattro passi. Poche settimane.</h2>
-        <p class="section-copy">Lo stesso approccio dell'ebook, in sintesi.</p>
-        <ol class="steps">
-          <li>
-            <span class="n">01</span>
-            <div>
-              <strong>Analisi</strong>
-              <p>Mail, documenti, riunioni: dove si perde tempo, e perché.</p>
-            </div>
-          </li>
-          <li>
-            <span class="n">02</span>
-            <div>
-              <strong>Un caso</strong>
-              <p>Alto rendimento, rischio basso. Il team lo impara facendolo.</p>
-            </div>
-          </li>
-          <li>
-            <span class="n">03</span>
-            <div>
-              <strong>Configurazione</strong>
-              <p>Skill e strumenti sul processo reale. Si aggiusta nei giorni normali.</p>
-            </div>
-          </li>
-          <li>
-            <span class="n">04</span>
-            <div>
-              <strong>Autonomia</strong>
-              <p>Istruzioni chiare. Il team va avanti da solo.</p>
-            </div>
-          </li>
-        </ol>
-        <p class="aside-note">Dati sensibili? Si valuta locale o privato. Altrimenti niente complessità di troppo.</p>
+        <p class="help-line">Vuoi costruirlo sul tuo stack con qualcuno? <a href="mailto:info@arca-ai.it">Scrivi a info@arca-ai.it</a> o su <a href="https://wa.me/393425680607" target="_blank" rel="noreferrer">WhatsApp</a>.</p>
       </div>
     </section>
 
     <section class="end" id="contatti">
       <div class="container">
-        <h2>Parti dall'ebook.</h2>
-        <p>Leggi, prova la checklist. Se serve una mano sul tuo stack, prenota la sessione.</p>
+        <h2>Prova con un solo processo.</h2>
+        <p>Scegli quello che rifai ogni settimana. La guida ti fa uscire con il flusso disegnato e pronto da testare.</p>
         <div class="end-actions">
-          <a class="btn btn-primary" href="#offerta">Vai all'ebook</a>
+          <a class="btn btn-primary" href="/api/checkout">Acquista — 30&nbsp;€</a>
           <a class="btn btn-ghost" href="https://wa.me/393425680607" target="_blank" rel="noreferrer">WhatsApp</a>
         </div>
       </div>
@@ -589,7 +579,7 @@
         "name": "Arca",
         "url": "https://arca-ai.it/",
         "image": "https://arca-ai.it/logo.png",
-        "description": "Arca: ebook e consultazione 1:1 per mettere l'AI sul lavoro vero — studi creativi, agenzie, startup e freelancers.",
+        "description": "Arca — guide e flussi AI per lavori ripetitivi: proposte, brief, mail, report.",
         "telephone": "+393425680607",
         "email": "info@arca-ai.it",
         "areaServed": { "@type": "Country", "name": "Italia" },
@@ -599,7 +589,7 @@
         "@type": "Book",
         "@id": "https://arca-ai.it/#ebook",
         "name": "AI sul lavoro vero",
-        "description": "Guida pratica: dove l'AI taglia ore, un solo caso, skill riutilizzabili, autonomia del team.",
+        "description": "Guida PDF: costruisci un flusso AI ripetibile per un processo settimanale. Template, esempio proposta da call, checklist 7 giorni.",
         "inLanguage": "it",
         "author": { "@id": "https://arca-ai.it/#business" },
         "publisher": { "@id": "https://arca-ai.it/#business" },
@@ -609,21 +599,6 @@
           "priceCurrency": "EUR",
           "price": "30",
           "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@type": "Service",
-        "@id": "https://arca-ai.it/#consult",
-        "name": "Consultazione AI 1:1",
-        "provider": { "@id": "https://arca-ai.it/#business" },
-        "areaServed": "Italia",
-        "description": "Sessione 1:1 a pagamento per applicare il metodo Arca al flusso reale.",
-        "offers": {
-          "@type": "Offer",
-          "url": "[BOOKING LINK]",
-          "priceCurrency": "EUR",
-          "price": "[CONSULT PRICE]",
-          "description": "Durata: [CONSULT LENGTH]"
         }
       }
     ]

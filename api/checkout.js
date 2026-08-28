@@ -33,9 +33,9 @@ module.exports = async function handler(req, res) {
             currency: 'eur',
             unit_amount: 3000,
             product_data: {
-              name: 'AI sul lavoro vero — Ebook Arca',
+              name: 'AI sul lavoro vero — Arca',
               description:
-                'Guida pratica per studi, agenzie e freelancers: dove l\'AI taglia ore, skill riutilizzabili, checklist in 7 giorni. PDF in download dopo il pagamento.',
+                'Guida PDF: costruisci un flusso AI ripetibile per un lavoro settimanale. Template, esempio proposta da call, checklist 7 giorni.',
             },
           },
         },
