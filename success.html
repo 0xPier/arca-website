@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grazie — Arca</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f1c2e;
+      --gold: #c9a84c;
+      --muted: #5a6573;
+      --paper: #eceff3;
+      --display: 'Syne', system-ui, sans-serif;
+      --body: 'DM Sans', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--body);
+      color: var(--navy);
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(201, 168, 76, 0.18), transparent 55%),
+        linear-gradient(165deg, #f0f2f5, #e4e9ef);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: min(100%, 420px);
+      padding: 40px 32px;
+      border: 1px solid rgba(15, 28, 46, 0.1);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-family: var(--display);
+      font-size: 1.85rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 0 0 12px;
+    }
+    p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 0.98rem; }
+    .btn {
+      display: inline-flex;
+      margin-top: 28px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .btn:hover { filter: brightness(1.05); }
+    .btn[aria-disabled="true"] {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .back:hover { color: var(--navy); }
+    .err { margin-top: 16px; color: #8b3a3a; font-size: 0.9rem; display: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">Arca</div>
+    <h1>Pagamento ricevuto.</h1>
+    <p>Scarica l'ebook in PDF. Conserva questa pagina se ti serve di nuovo il file.</p>
+    <a class="btn" id="download" href="#" aria-disabled="true">Preparo il download…</a>
+    <p class="err" id="err"></p>
+    <a class="back" href="/">← Torna al sito</a>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get('session_id');
+      var btn = document.getElementById('download');
+      var err = document.getElementById('err');
+      if (!id) {
+        btn.textContent = 'Sessione mancante';
+        err.style.display = 'block';
+        err.textContent = 'Apri il link dalla email di conferma Stripe, oppure riscrivi a info@arca-ai.it.';
+        return;
+      }
+      btn.href = '/api/download?session_id=' + encodeURIComponent(id);
+      btn.setAttribute('aria-disabled', 'false');
+      btn.textContent = 'Scarica il PDF';
+    })();
+  </script>
+</body>
+</html>

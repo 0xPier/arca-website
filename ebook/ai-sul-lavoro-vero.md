@@ -8,7 +8,7 @@ Arca
 
 **Posizionamento:** Dove l'AI taglia ore sul lavoro di ogni giorno, come scegliere un solo caso, e come lasciare skill e autonomia al team — senza dipendere da un consulente.
 
-**Prezzo ebook:** [EBOOK PRICE]
+**Prezzo ebook:** 30 €
 
 ---
 
