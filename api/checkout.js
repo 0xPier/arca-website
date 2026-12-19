@@ -1,5 +1,5 @@
-# Stripe Checkout — creates a €30 payment for the ebook, then redirects to Stripe.
-# Env: STRIPE_SECRET_KEY (required). Optional: STRIPE_SUCCESS_URL, STRIPE_CANCEL_URL.
+// Stripe Checkout — creates a €30 payment for the ebook, then redirects to Stripe.
+// Env: STRIPE_SECRET_KEY (required). Optional: STRIPE_SUCCESS_URL, STRIPE_CANCEL_URL.
 
 const Stripe = require('stripe');
 

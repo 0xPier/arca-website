@@ -1,5 +1,5 @@
-# Verifies a paid Stripe Checkout session, then streams the ebook PDF.
-# Env: STRIPE_SECRET_KEY
+// Verifies a paid Stripe Checkout session, then streams the ebook PDF.
+// Env: STRIPE_SECRET_KEY
 
 const fs = require('fs');
 const path = require('path');
