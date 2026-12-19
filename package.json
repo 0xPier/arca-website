@@ -1,7 +1,26 @@
 {
   "name": "arca-website",
   "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test tests/a11y"
+  },
   "dependencies": {
-    "stripe": "^17.7.0"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/vercel": "^12.0.2",
+    "astro": "^7.5.2",
+    "stripe": "^17.7.0",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "vitest": "^5.1.2"
   }
 }

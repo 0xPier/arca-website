@@ -3,3 +3,7 @@
 .env
 .env.local
 node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
