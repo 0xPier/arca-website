@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "arca-modernization",
+  "slug": "arca-modernization",
+  "base_branch": "main",
+  "branch": "loop/arca-modernization",
+  "baseline_verify": [
+    "node --check api/checkout.js && node --check api/download.js && node -e \"require('stripe')\""
+  ],
+  "locked_paths": [
+    ".env",
+    ".env.local",
+    "logo.png",
+    "index_superseded.html",
+    "ebook/ai-sul-lavoro-vero.pdf"
+  ],
+  "max_attempts": 3,
+  "max_slices_per_run": 3,
+  "max_stop_continuations": 2,
+  "strict_test_hygiene": false,
+  "created_at": "2026-12-19T12:51:18Z"
+}

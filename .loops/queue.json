@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-19T12:52:34Z",
+  "slices": [
+    {
+      "id": "s01-legacy-audit",
+      "title": "Audit legacy assets into a keep/revise/replace/retire matrix",
+      "status": "in_progress",
+      "priority": 1,
+      "risk": "low",
+      "mode": "swarm",
+      "files": [
+        ".loops/research/legacy-audit.md"
+      ],
+      "depends_on": [],
+      "verify": [
+        "test -f .loops/research/legacy-audit.md && grep -q '## Verdict Matrix' .loops/research/legacy-audit.md"
+      ],
+      "acceptance": "Every arca-backup doc/agent and current-site asset has a verdict with evidence; no capability claimed as working that is not verified working.",
+      "notes": "",
+      "attempts": 1,
+      "max_attempts": 3,
+      "last_verify": {
+        "status": "passed",
+        "passed": true,
+        "failed_cmd": "",
+        "attempts": 1,
+        "max_attempts": 3,
+        "timestamp": "2026-12-19T12:52:34Z",
+        "log_path": ".loops/runs/20261219-135234-s01-legacy-audit.log",
+        "warnings": [],
+        "circuit_breaker": false,
+        "tail": "=== loopctl verify: s01-legacy-audit (2026-12-19T12:52:34Z) ===\nTitle: Audit legacy assets into a keep/revise/replace/retire matrix\n\n--- [slice] $ test -f .loops/research/legacy-audit.md && grep -q '## Verdict Matrix' .loops/research/legacy-audit.md ---\n--- exit=0 (0.0s) ---\n\n--- [baseline] $ node --check api/checkout.js && node --check api/download.js && node -e \"require('stripe')\" ---\n--- exit=0 (0.1s) ---\n"
+      },
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z",
+      "started_at": "2026-12-19T12:52:02Z"
+    },
+    {
+      "id": "s02-market-offer",
+      "title": "Synthesize Italian market research into the offer ladder",
+      "status": "todo",
+      "priority": 2,
+      "risk": "medium",
+      "mode": "human-review",
+      "files": [
+        ".loops/research/market-synthesis.md",
+        ".loops/research/offer-ladder.md"
+      ],
+      "depends_on": [
+        "s01-legacy-audit"
+      ],
+      "verify": [
+        "test -f .loops/research/market-synthesis.md && test -f .loops/research/offer-ladder.md && grep -q '## Pricing Hypotheses' .loops/research/offer-ladder.md"
+      ],
+      "acceptance": "One ICP, one primary CTA, diagnostic/sprint/retainer bands with rationale, competitor matrix with dated sources; owner approves before implementation.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    },
+    {
+      "id": "s03-claims-registry",
+      "title": "Build the public claims registry from real client evidence",
+      "status": "todo",
+      "priority": 3,
+      "risk": "high",
+      "mode": "human-review",
+      "files": [
+        ".loops/research/claims-registry.json",
+        ".loops/research/proof-notes.md"
+      ],
+      "depends_on": [
+        "s01-legacy-audit"
+      ],
+      "verify": [
+        "test -f .loops/research/claims-registry.json && grep -q 'casa del rattan' .loops/research/claims-registry.json"
+      ],
+      "acceptance": "Every proposed public claim (Casa del Rattan + anonymized cases) has provenance, metric source, and permission status; unprovable claims are excluded, not softened.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    },
+    {
+      "id": "s04-ia-copy-design",
+      "title": "Approve IA, copy direction, and design system",
+      "status": "todo",
+      "priority": 4,
+      "risk": "high",
+      "mode": "human-review",
+      "files": [
+        ".loops/research/ia-wireframes.md",
+        ".loops/research/copy-direction.md",
+        ".loops/research/design-system.md"
+      ],
+      "depends_on": [
+        "s02-market-offer",
+        "s03-claims-registry"
+      ],
+      "verify": [
+        "test -f .loops/research/ia-wireframes.md && test -f .loops/research/copy-direction.md && test -f .loops/research/design-system.md"
+      ],
+      "acceptance": "Mobile+desktop wireframes for all pages, hero copy drafted in Italian, color/type/component tokens defined, Stack Finder interaction spec'd; owner sign-off (Gate A) recorded.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    },
+    {
+      "id": "s05-platform-oracle",
+      "title": "Scaffold Astro+TS platform and establish the verification oracle",
+      "status": "todo",
+      "priority": 5,
+      "risk": "medium",
+      "mode": "solo",
+      "files": [
+        "package.json",
+        "package-lock.json",
+        "astro.config.mjs",
+        "tsconfig.json",
+        "src/env.d.ts",
+        "tests/setup.ts",
+        "vitest.config.ts",
+        "playwright.config.ts"
+      ],
+      "depends_on": [
+        "s04-ia-copy-design"
+      ],
+      "verify": [
+        "npm run check",
+        "npm run test:unit",
+        "npm run build"
+      ],
+      "acceptance": "All baseline commands exist and pass on the empty shell; CI-ready; no content pages yet.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    },
+    {
+      "id": "s06-site-shell",
+      "title": "Build layouts, tokens, and shared UI shell",
+      "status": "todo",
+      "priority": 6,
+      "risk": "medium",
+      "mode": "solo",
+      "files": [
+        "src/layouts/Base.astro",
+        "src/styles/tokens.css",
+        "src/styles/base.css",
+        "src/components/ui/",
+        "src/components/Header.astro",
+        "src/components/Footer.astro",
+        "tests/e2e/shell.spec.ts"
+      ],
+      "depends_on": [
+        "s05-platform-oracle"
+      ],
+      "verify": [
+        "npm run build",
+        "npx playwright test tests/e2e/shell.spec.ts"
+      ],
+      "acceptance": "Responsive shell renders per approved design; no lorem ipsum; no placeholder styling.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    },
+    {
+      "id": "s07-conversion-pages",
+      "title": "Write homepage and three service pages against the approved copy",
+      "status": "todo",
+      "priority": 7,
+      "risk": "high",
+      "mode": "human-review",
+      "files": [
+        "src/pages/index.astro",
+        "src/pages/diagnosi-ai.astro",
+        "src/pages/workflow-ai.astro",
+        "src/pages/ai-privata-locale.astro",
+        "src/pages/contatti.astro",
+        "tests/e2e/conversion.spec.ts"
+      ],
+      "depends_on": [
+        "s06-site-shell"
+      ],
+      "verify": [
+        "npm run build",
+        "npx playwright test tests/e2e/conversion.spec.ts"
+      ],
+      "acceptance": "Primary CTA (qualification call) above the fold; every public claim maps to claims-registry.json; no EUR 30 purchase in the primary journey.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    },
+    {
+      "id": "s08-case-studies",
+      "title": "Publish case-study pages from verified evidence",
+      "status": "todo",
+      "priority": 8,
+      "risk": "medium",
+      "mode": "swarm",
+      "files": [
+        "src/pages/casi.astro",
+        "src/pages/casi/",
+        "src/components/cases/",
+        "tests/e2e/cases.spec.ts"
+      ],
+      "depends_on": [
+        "s06-site-shell"
+      ],
+      "verify": [
+        "npm run build",
+        "npx playwright test tests/e2e/cases.spec.ts"
+      ],
+      "acceptance": "Every name and metric matches the claims registry; anonymized cases stay anonymized; no invented percentages.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    },
+    {
+      "id": "s09-guide-leadmagnet",
+      "title": "Convert the ebook into the free operational guide",
+      "status": "todo",
+      "priority": 9,
+      "risk": "medium",
+      "mode": "swarm",
+      "files": [
+        "ebook/ai-sul-lavoro-vero.md",
+        "src/pages/risorse.astro",
+        "src/pages/risorse/guida-workflow-ai.astro",
+        "tests/e2e/guide.spec.ts"
+      ],
+      "depends_on": [
+        "s06-site-shell"
+      ],
+      "verify": [
+        "npm run build",
+        "npx playwright test tests/e2e/guide.spec.ts"
+      ],
+      "acceptance": "Manuscript modernized for service-firm workflows; checkout CTA removed from primary path; legacy paid-download access preserved until owner approves retirement.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    },
+    {
+      "id": "s10-stack-finder",
+      "title": "Build the deterministic AI Stack Finder with a sourced catalog",
+      "status": "todo",
+      "priority": 10,
+      "risk": "medium",
+      "mode": "swarm",
+      "files": [
+        "src/components/stack-finder/",
+        "src/lib/stack-finder/",
+        "src/data/models/",
+        "src/pages/strumenti/stack-ai.astro",
+        "tests/unit/stack-finder.spec.ts"
+      ],
+      "depends_on": [
+        "s06-site-shell"
+      ],
+      "verify": [
+        "npx vitest run tests/unit/stack-finder.spec.ts",
+        "npm run build"
+      ],
+      "acceptance": "Task+hardware+sensitivity+budget returns a dated recommendation; every catalog entry has source URL, assumptions, and last_verified_at; no unsourced rankings; pure functions, zero network in tests.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    },
+    {
+      "id": "s11-lead-attribution",
+      "title": "Implement lead capture, consent, and attribution with mocked integrations",
+      "status": "todo",
+      "priority": 11,
+      "risk": "high",
+      "mode": "solo",
+      "files": [
+        "src/pages/api/leads.ts",
+        "src/lib/attribution/",
+        "src/lib/crm/",
+        "src/components/ConsentBanner.astro",
+        "src/lib/analytics/",
+        ".env.example",
+        "tests/integration/leads.spec.ts"
+      ],
+      "depends_on": [
+        "s06-site-shell"
+      ],
+      "verify": [
+        "npm run check",
+        "npx vitest run tests/integration/leads.spec.ts"
+      ],
+      "acceptance": "Validation, spam protection, dedup, consent, UTM capture; CRM adapter tested against mocks; no live sends; secrets never committed.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    },
+    {
+      "id": "s12-campaign-kit",
+      "title": "Assemble the human-gated Italian campaign operating kit",
+      "status": "todo",
+      "priority": 12,
+      "risk": "medium",
+      "mode": "swarm",
+      "files": [
+        ".loops/research/campaign-kit.md",
+        ".loops/research/ad-copy-drafts.md",
+        ".loops/research/outreach-templates.md",
+        ".loops/research/launch-checklist.md"
+      ],
+      "depends_on": [
+        "s07-conversion-pages",
+        "s09-guide-leadmagnet",
+        "s11-lead-attribution"
+      ],
+      "verify": [
+        "test -f .loops/research/launch-checklist.md && grep -q 'HUMAN APPROVAL REQUIRED' .loops/research/launch-checklist.md"
+      ],
+      "acceptance": "Search/LinkedIn/retargeting drafts with UTM conventions; budgets as owner-editable assumptions; kill criteria; zero spend or send authority granted to the loop.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    },
+    {
+      "id": "s13-quality-launch-gate",
+      "title": "Full QA pass and owner go/no-go",
+      "status": "todo",
+      "priority": 13,
+      "risk": "high",
+      "mode": "human-review",
+      "files": [
+        "tests/e2e/full-journey.spec.ts",
+        "tests/a11y/",
+        "scripts/perf-check.mjs",
+        "public/robots.txt",
+        "src/pages/privacy.astro",
+        "src/pages/cookie.astro"
+      ],
+      "depends_on": [
+        "s07-conversion-pages",
+        "s08-case-studies",
+        "s09-guide-leadmagnet",
+        "s10-stack-finder",
+        "s11-lead-attribution",
+        "s12-campaign-kit"
+      ],
+      "verify": [
+        "npm run check",
+        "npm run test:unit",
+        "npx playwright test",
+        "npm run build"
+      ],
+      "acceptance": "Zero serious axe violations; LCP < 2.5s, CLS < 0.1 on key pages; full lead-to-attribution journey green; owner explicitly approves production launch.",
+      "notes": "",
+      "attempts": 0,
+      "max_attempts": 3,
+      "last_verify": null,
+      "commit": null,
+      "summary": "",
+      "blocker": "",
+      "created_at": "2026-12-19T12:51:32Z"
+    }
+  ]
+}
