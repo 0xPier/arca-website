@@ -1,0 +1,136 @@
+{
+  "registry_version": "1.1-owner-decisions-recorded",
+  "updated": "2026-12-19",
+  "status": "OWNER DECISIONS RECORDED 2026-12-19 — case study ships ANONYMIZED; production status CONFIRMED LIVE; all 8 proof points approved for public use in generic phrasing",
+  "permission_legend": {
+    "repo-verified": "Claim is directly evidenced by files in a repository we control",
+    "owner-confirmed": "Owner explicitly confirmed this fact on 2026-12-19",
+    "pending-artifacts": "Owner committed to supplying evidence before the dependent slice runs",
+    "excluded": "Not usable publicly; do not soften into a vague version"
+  },
+  "owner_decisions": {
+    "production_status": "LIVE AND USED DAILY — the site may say the system is in production ('in produzione presso il cliente')",
+    "client_naming": "ANONYMIZED FOR NOW — primary phrasing: 'un importatore di arredamento su misura, tre persone'. Named use only if explicit client consent is obtained later.",
+    "anonymized_cases": "OWNER WILL SUPPLY ARTIFACTS for the additional anonymized cases before s08 runs; slots kept, no placeholder copy drafted",
+    "public_proof_points": "ALL EIGHT cdr claims approved for public use in generic phrasing (no client identification required)"
+  },
+  "claims": [
+    {
+      "id": "cdr-01",
+      "case": "casa del rattan (anonymized in public copy)",
+      "claim_en": "Built and runs in production the complete operations hub for a three-person company importing made-to-order rattan furniture: orders, supplier orders, shipments, expenses, leads and incidents as versioned, data-defined processes.",
+      "proposed_public_use": "Case study page (s08), anonymized phrasing",
+      "provenance": "CDRCRM README.md + PLAN.md §0, §4",
+      "metric_source": "Repository evidence + owner production confirmation (2026-12-19)",
+      "verification": "owner-confirmed",
+      "permission": "approved for public use ANONYMIZED"
+    },
+    {
+      "id": "cdr-02",
+      "case": "casa del rattan (anonymized in public copy)",
+      "claim_en": "Every AI side effect is a proposal passing a four-eyes approval gate: policy table, hard floors (money, legal, client commitments always human), payload-hash binding, timeout-equals-deny, earned autonomy.",
+      "proposed_public_use": "Services page 'controlled AI' proof point (s07)",
+      "provenance": "CDRCRM README.md §Gate; PLAN.md §7, D8",
+      "metric_source": "35 fake scenarios checked against 5 invariants",
+      "verification": "repo-verified + owner-confirmed",
+      "permission": "approved for public use, generic phrasing"
+    },
+    {
+      "id": "cdr-03",
+      "case": "generic phrasing",
+      "claim_en": "A privacy vault pseudonymizes every AI request before it leaves the server; a leak check blocks the call; real values restored only for screens and approved sends.",
+      "proposed_public_use": "ai-privata-locale page (s07)",
+      "provenance": "CDRCRM README.md §Privacy; PLAN.md §6, D5",
+      "metric_source": "Repository evidence",
+      "verification": "repo-verified + owner-confirmed",
+      "permission": "approved for public use, generic phrasing"
+    },
+    {
+      "id": "cdr-04",
+      "case": "generic phrasing",
+      "claim_en": "Data at rest encrypted with AES-256-GCM, data key wrapped by Google Cloud KMS (EU); per-file keys, blind indexes, offline-key-only backups.",
+      "proposed_public_use": "Technical depth on ai-privata-locale",
+      "provenance": "CDRCRM README.md §Encryption",
+      "metric_source": "Repository evidence",
+      "verification": "repo-verified + owner-confirmed",
+      "permission": "approved for public use, generic phrasing"
+    },
+    {
+      "id": "cdr-05",
+      "case": "casa del rattan (anonymized in public copy)",
+      "claim_en": "The team works through channels they already use — official WhatsApp Cloud API (shadow mode by default), Gmail, Slack — no forced tool migration.",
+      "proposed_public_use": "Adoption narrative on services pages",
+      "provenance": "CDRCRM README.md §Channels; PLAN.md D2",
+      "metric_source": "Repository evidence",
+      "verification": "repo-verified + owner-confirmed",
+      "permission": "approved for public use, generic phrasing"
+    },
+    {
+      "id": "cdr-06",
+      "case": "generic phrasing",
+      "claim_en": "Model routing by job: everyday work, hard review, and bulk triage on different models with a hard monthly cap and a cost log.",
+      "proposed_public_use": "Delivery-standard detail (s10 companion copy)",
+      "provenance": "CDRCRM README.md §AI; PLAN.md D5",
+      "metric_source": "Repository evidence; per-token costs NOT published without owner approval",
+      "verification": "repo-verified + owner-confirmed",
+      "permission": "approved for public use, generic phrasing; cost figures remain internal"
+    },
+    {
+      "id": "cdr-07",
+      "case": "generic phrasing",
+      "claim_en": "All infrastructure in the EU: app in Frankfurt, Postgres in Frankfurt, storage EU-only.",
+      "proposed_public_use": "Privacy page proof point",
+      "provenance": "CDRCRM PLAN.md D4",
+      "metric_source": "Repository evidence",
+      "verification": "repo-verified + owner-confirmed",
+      "permission": "approved for public use, generic phrasing"
+    },
+    {
+      "id": "cdr-08",
+      "case": "casa del rattan (anonymized in public copy)",
+      "claim_en": "Processes are data, not screens: versioned definitions with per-step owners, time limits, checklists and explicit AI permission codes (auto / propose / never).",
+      "proposed_public_use": "Method section homepage + workflow-ai page",
+      "provenance": "CDRCRM PLAN.md D6, §4",
+      "metric_source": "Repository evidence",
+      "verification": "repo-verified + owner-confirmed",
+      "permission": "approved for public use, generic phrasing"
+    },
+    {
+      "id": "anon-case-02",
+      "case": "anonymized-case-2",
+      "claim_en": "PENDING — owner confirmed he will supply engagement artifacts and metrics for this case before s08 executes.",
+      "proposed_public_use": "Case study page slot (s08) — blocked until artifacts arrive",
+      "provenance": "pending-artifacts (owner commitment 2026-12-19)",
+      "metric_source": "none yet",
+      "verification": "pending-artifacts",
+      "permission": "Nothing publishable until evidence arrives; s08 must check this registry before shipping this slot"
+    },
+    {
+      "id": "anon-case-03",
+      "case": "anonymized-case-3",
+      "claim_en": "PENDING — see anon-case-02.",
+      "proposed_public_use": "reserved",
+      "provenance": "pending-artifacts",
+      "metric_source": "none yet",
+      "verification": "pending-artifacts",
+      "permission": "Nothing publishable until evidence arrives"
+    }
+  ],
+  "excluded_claims": [
+    {
+      "id": "excl-01",
+      "rejected_claim": "Any before/after time-savings or cost-savings percentage about any case",
+      "reason": "No baseline measurements exist in evidence; inventing or estimating numbers would violate the honesty bar"
+    },
+    {
+      "id": "excl-02",
+      "rejected_claim": "'Fully autonomous AI agent runs the company'",
+      "reason": "Directly contradicted by the architecture: every external side effect is approval-gated by design"
+    },
+    {
+      "id": "excl-03",
+      "rejected_claim": "'GDPR-compliant by design' as a blanket certification claim",
+      "reason": "PLAN.md records the honest caveat (pseudonymized data still counts as personal data). Public phrasing stays descriptive: pseudonymization vault, EU hosting, encrypted data — never certification language"
+    }
+  ]
+}
