@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/ui/Hero.astro';
+import Button from '../components/ui/Button.astro';
+import PriceStrip from '../components/ui/PriceStrip.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import StepList from '../components/ui/StepList.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+
+const included = [
+  `Un flusso implementato sui casi reali dell'azienda, non su esempi`,
+  `Integrazioni nei canali già in uso (email, documenti condivisi, eventuale WhatsApp)`,
+  `Un insieme di casi di prova riproducibile per misurare la qualità`,
+  `Approvazioni umane ed eccezioni scritte`,
+  `Documentazione d'uso e formazione del team`,
+  `Consegna formale a una persona di riferimento interna`,
+];
+
+const timeline = [
+  {
+    title: `Settimana 1`,
+    text: `Perimetro del flusso e casi di prova, concordati per iscritto.`,
+  },
+  {
+    title: `Settimane 2–4`,
+    text: `Costruzione e integrazioni, con demo settimanale su casi reali.`,
+  },
+  {
+    title: `Settimane 5–6`,
+    text: `Correzioni, documentazione, formazione, collaudo con il team.`,
+  },
+];
+---
+
+<Base
+  title="Sprint di implementazione — Arca"
+  description="Arca costruisce un flusso di lavoro AI in produzione in 3–6 settimane: integrazioni, casi di prova, approvazioni umane, formazione e consegna. Da €8.000."
+>
+  <Hero
+    eyebrow="Servizio · Sprint"
+    title="Sprint di implementazione: un flusso in produzione, con risultati verificabili."
+    lead="Arca costruisce una cosa sola e la porta fino in fondo: un flusso di lavoro reale, con i materiali dell'azienda, testato e consegnato al team. Prezzo fisso, definito prima dell'inizio."
+  >
+    <Button href="/contatti">Prenota una call di 30 minuti</Button>
+    <a class="text-link" href="/diagnosi-ai">Vedi la diagnosi <span aria-hidden="true">→</span></a>
+  </Hero>
+
+  <div class="strip-wrap">
+    <div class="container">
+      <PriceStrip
+        items={[
+          'da €8.000 a €20.000 secondo la portata',
+          '3–6 settimane',
+          'circa 2 ore a settimana del tempo dell’azienda',
+        ]}
+      />
+    </div>
+  </div>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Da dove si parte" />
+      <p class="body-copy">
+        Preferibilmente dopo una diagnosi. Se non è stata fatta, il primo passo resta la diagnosi.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Cosa comprende" />
+      <ul class="detail-list">
+        {included.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Come si svolge" />
+      <StepList steps={timeline} />
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Controllo" />
+      <p class="body-copy">
+        Ogni azione con effetti esterni — inviare, pagare, promettere, pubblicare — nasce come proposta e aspetta
+        l'approvazione di una persona. Chi chiede non può approvarsi da solo. Dove i dati sono sensibili:
+        pseudoanonimizzazione, cifratura e infrastruttura europea, quando servono.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Cosa fa salire o scendere il prezzo" />
+      <p class="body-copy">
+        Quanti sistemi vanno integrati; quanto sono sensibili i dati; quante persone vanno formate; quanto è già
+        scritto il processo.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Cosa non comprende" />
+      <p class="body-copy">
+        Progetti aperti senza perimetro, supporto illimitato, modifiche fuori dal perimetro concordato. Si quotano
+        a parte.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Il primo passo è una call di 30 minuti."
+    text="Arca ascolta come lavora il team, dove si perde tempo e se l'AI può avere un ruolo. Se non ha senso, lo dice."
+    primaryLabel="Prenota una call"
+    primaryHref="/contatti"
+    secondaryLabel="Scrivi a info@arca-ai.it"
+    secondaryHref="mailto:info@arca-ai.it"
+  />
+</Base>
+
+<style>
+  .strip-wrap {
+    padding: var(--sp-4) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .detail-list {
+    max-width: 72ch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .detail-list li {
+    padding: var(--sp-3) 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.98rem;
+  }
+
+  .detail-list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .body-copy {
+    max-width: 64ch;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+</style>

@@ -1,0 +1,226 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/ui/Hero.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<Base
+  title="Contatti — Arca"
+  description="Il primo passo è una call di 30 minuti: Arca ascolta come lavora il team, dove si perde tempo e se l'AI può avere un ruolo."
+  stickyCta={false}
+>
+  <Hero
+    eyebrow="Contatti"
+    title="Il primo passo: una call di 30 minuti."
+    lead="Arca ascolta come lavora il team, dove si perde tempo e se l'AI può avere un ruolo. Se non ha senso, lo dice."
+  />
+
+  <section class="section section-line contact-section">
+    <div class="container contact-grid">
+      <form class="lead-form" method="post" action="/api/leads" aria-label="Richiesta di contatto">
+        <div class="field">
+          <label for="name">Nome e cognome</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="company">Azienda</label>
+            <input id="company" name="company" type="text" autocomplete="organization" required />
+          </div>
+          <div class="field">
+            <label for="role">Ruolo</label>
+            <input id="role" name="role" type="text" autocomplete="organization-title" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email di lavoro</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="team_size">Dimensione del team</label>
+            <select id="team_size" name="team_size" required>
+              <option value="">Seleziona</option>
+              <option value="1-9">1–9</option>
+              <option value="10-30">10–30</option>
+              <option value="31-150">31–150</option>
+              <option value="oltre-150">Oltre 150</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="process">Qual è il lavoro che si ripete più spesso?</label>
+          <textarea id="process" name="process" rows="4"></textarea>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" name="privacy" required />
+          <span>I dati vengono usati solo per rispondere alla richiesta. <a class="text-link" href="/privacy">Privacy policy</a>.</span>
+        </label>
+
+        <Button type="submit">Invia la richiesta</Button>
+      </form>
+
+      <aside class="after-panel">
+        <h2>Cosa succede dopo</h2>
+        <ol class="after-list">
+          <li>Arca risponde entro un giorno lavorativo.</li>
+          <li>Propone due o tre orari per la call.</li>
+          <li>Se ha senso, invia una proposta di diagnosi. Se non ha senso, lo dice.</li>
+        </ol>
+
+        <div class="direct-contact">
+          <p class="eyebrow">Oppure scrivi direttamente</p>
+          <p><a class="text-link" href="mailto:info@arca-ai.it">info@arca-ai.it</a></p>
+          <p>
+            <a class="text-link" href="https://wa.me/393425680607" target="_blank" rel="noreferrer">WhatsApp +39 342 568 0607</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-section {
+    padding-top: var(--sp-7);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--sp-7);
+    align-items: start;
+  }
+
+  .lead-form {
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-4);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  label {
+    color: var(--navy);
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+    border-color: var(--navy);
+  }
+
+  .consent {
+    display: flex;
+    gap: var(--sp-3);
+    align-items: flex-start;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 400;
+  }
+
+  .consent input {
+    width: 20px;
+    height: 20px;
+    min-height: 0;
+    margin-top: 2px;
+    flex: 0 0 auto;
+    accent-color: var(--navy);
+  }
+
+  .lead-form :global(.btn) {
+    justify-self: start;
+  }
+
+  .after-panel h2 {
+    margin-bottom: var(--sp-4);
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  }
+
+  .after-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: after;
+  }
+
+  .after-list li {
+    display: grid;
+    grid-template-columns: 1.8rem 1fr;
+    gap: var(--sp-2);
+    padding: var(--sp-3) 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
+    counter-increment: after;
+  }
+
+  .after-list li::before {
+    content: counter(after, decimal-leading-zero);
+    color: var(--gold-dark);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding-top: 0.15rem;
+  }
+
+  .after-list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .direct-contact {
+    margin-top: var(--sp-6);
+  }
+
+  .direct-contact p + p {
+    margin-top: var(--sp-2);
+  }
+
+  @media (max-width: 720px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+    }
+
+    .field-row {
+      grid-template-columns: 1fr;
+    }
+
+    .lead-form :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

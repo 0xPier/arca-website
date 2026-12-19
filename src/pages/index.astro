@@ -2,9 +2,110 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/ui/Hero.astro';
 import Button from '../components/ui/Button.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import OfferRow from '../components/ui/OfferRow.astro';
+import StepList from '../components/ui/StepList.astro';
+import PriceTable from '../components/ui/PriceTable.astro';
+import ProofLine from '../components/ui/ProofLine.astro';
+import Disclosure from '../components/ui/Disclosure.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+
+const problems = [
+  `I prompt stanno nella testa delle persone, non in un documento condiviso.`,
+  `Nessuno sa dire quanto tempo si guadagna né quanto è affidabile il risultato.`,
+  `Le sperimentazioni restano tali: non arrivano in produzione, o ci arrivano senza controllo.`,
+  `I dati sensibili sono il motivo per cui molte aziende si fermano prima di cominciare.`,
+];
+
+const steps = [
+  {
+    title: `Call di 30 minuti`,
+    text: `Arca raccoglie come lavora il team e quali attività si ripetono ogni settimana. Dopo la call indica se l'AI può avere un ruolo e da dove partirebbe; se non ha senso, lo dice e si ferma lì.`,
+  },
+  {
+    title: `Diagnosi, 1–2 settimane`,
+    text: `Richiede circa due ore del tempo dell'azienda: una call di avvio, una o due interviste brevi con chi fa il lavoro, i materiali. Arca non entra nei sistemi se non dove concordato per iscritto.`,
+  },
+  {
+    title: `Proposta per lo sprint`,
+    text: `Scritta: prezzo fisso, tempi, cosa è incluso e cosa no. Viene firmata prima dell'inizio.`,
+  },
+  {
+    title: `Sprint, 3–6 settimane`,
+    text: `Demo ogni settimana su casi reali; il team dà feedback e approva. Circa due ore a settimana del tempo dell'azienda.`,
+  },
+  {
+    title: `Consegna`,
+    text: `Collaudo con il team, formazione, documentazione, un referente interno.`,
+  },
+];
+
+const priceRows = [
+  {
+    label: `Diagnosi AI operativa`,
+    price: `€3.500 fino a 30 dipendenti · €5.000 da 31 a 150`,
+    note: `1–2 settimane`,
+  },
+  {
+    label: `Sprint di implementazione`,
+    price: `da €8.000 a €20.000 secondo la portata`,
+    note: `3–6 settimane`,
+  },
+  {
+    label: `Retainer operativo`,
+    price: `€750–2.000 al mese, opzionale`,
+    note: `mensile`,
+  },
+];
+
+const caseFacts = [
+  `Ordini, spedizioni, spese e scadenze girano su processi scritti come dati, non su schermate rigide.`,
+  `Ogni azione dell'AI passa da un cancello di approvazione: soldi, legalità e promesse ai clienti restano in mano a una persona.`,
+  `Le richieste all'AI escono pseudoanonimizzate; la chiave di cifratura sta in un KMS europeo.`,
+  `Il team lavora dove lavorava già: WhatsApp, Gmail, Slack.`,
+  `Tutto in Europa.`,
+];
+
+const faqs = [
+  {
+    question: `Serve un reparto IT interno?`,
+    answer: `No. I flussi girano su strumenti configurati da Arca e il team li usa dal browser o dai canali già in uso. Per andare avanti serve la persona di riferimento formata durante lo sprint.`,
+  },
+  {
+    question: `L'azienda usa già ChatGPT. Che differenza fa?`,
+    answer: `ChatGPT resta uno strumento. Arca costruisce un processo: passaggi scritti, casi di prova per misurare la qualità, punti di revisione umana e una persona che risponde del flusso. È la differenza tra un prompt salvato e un lavoro che si ripete sempre allo stesso modo.`,
+  },
+  {
+    question: `L'AI può sbagliare?`,
+    answer: `Sì. Per questo ogni flusso ha casi di prova, criteri di qualità e punti di revisione umana. Le azioni verso l'esterno — inviare, pagare, promettere — aspettano l'approvazione di una persona.`,
+  },
+  {
+    question: `Dove finiscono i dati?`,
+    answer: `Dipende dal tipo di dato e si decide nella diagnosi: cloud europeo, ambiente privato o locale. Quando servono, le richieste all'AI passano da pseudoanonimizzazione e cifratura. Nel caso raccontato, tutto gira in Europa.`,
+  },
+  {
+    question: `Quanto tempo richiede all'azienda?`,
+    answer: `Circa due o tre ore in tutto per la diagnosi e circa due ore a settimana durante lo sprint.`,
+  },
+  {
+    question: `Si può iniziare in piccolo?`,
+    answer: `La diagnosi esiste per questo: costa €3.500, dura una o due settimane e serve a capire se lo sprint ha senso. Se non ha senso, non c'è uno sprint.`,
+  },
+  {
+    question: `Cosa succede dopo la consegna?`,
+    answer: `Il sistema è dell'azienda: istruzioni, documentazione, test e un referente formato. Il retainer è opzionale.`,
+  },
+  {
+    question: `Arca lavora con incentivi pubblici?`,
+    answer: `Se la Camera di Commercio di riferimento ha un bando attivo per la diagnosi, Arca spiega come si presenta. Per Transizione 5.0, che premia l'installazione locale, il riferimento è il commercialista: Arca fornisce la descrizione tecnica di cosa è stato installato.`,
+  },
+];
 ---
 
-<Base>
+<Base
+  title="Arca — Consulenza e implementazione AI per imprese di servizi"
+  description="Arca riduce le ore sulle attività ripetitive e aumenta la capacità operativa di imprese di servizi da 10 a 150 persone: flussi AI controllati, qualità verificabile, sistema dell'azienda."
+>
   <Hero
     eyebrow="Consulenza e implementazione AI per imprese di servizi · 10–150 persone"
     title="Meno ore sulle attività ripetitive, più capacità operativa."
@@ -12,5 +113,354 @@ import Button from '../components/ui/Button.astro';
   >
     <Button href="/contatti">Prenota una call di 30 minuti</Button>
     <a class="text-link" href="#servizi">Cosa fa Arca <span aria-hidden="true">↓</span></a>
+    <a class="text-link hero-guide-link" href="/risorse">Scarica la guida operativa (gratis)</a>
   </Hero>
+
+  <div class="proof-strip">
+    <div class="container">
+      <ProofLine
+        text="Un sistema in produzione, usato ogni giorno da un importatore di arredamento su misura (tre persone): ordini, spedizioni e scadenze passano da un hub con processi scritti, e ogni azione dell'AI aspetta un'approvazione umana."
+        href="/casi"
+        linkLabel="Leggi il caso"
+      />
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader title="Cosa succede, di solito" />
+      <div class="problem-copy">
+        <p>
+          Nelle imprese di servizi l'AI entra spesso dalla porta di servizio. Qualcuno del team inizia a usare
+          ChatGPT per scrivere email, riassumere documenti o preparare bozze. I risultati dipendono dalla persona,
+          dalla giornata e dalla voglia; quando quella persona è assente, il lavoro torna indietro.
+        </p>
+        <ul class="problem-list">
+          {problems.map((problem) => <li>{problem}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-line" id="servizi">
+    <div class="container">
+      <SectionHeader
+        title="Cosa fa Arca"
+        lead="Arca lavora su un processo alla volta e ne misura il risultato. Tre percorsi."
+      />
+
+      <div class="offers">
+        <OfferRow
+          name="Diagnosi AI operativa"
+          outcome="Capire dove l'AI produce un risultato, prima di investire."
+          meta="1–2 settimane · €3.500 (fino a 30 dipendenti) / €5.000 (31–150)"
+          description="Arca mappa due o tre attività ripetitive, misura dove si perde tempo e come circolano i dati, e indica il caso d'uso con il miglior rapporto tra impatto e rischio. L'azienda riceve un business case, un piano di implementazione e una risposta chiara: cosa conviene fare e cosa no."
+          href="/diagnosi-ai"
+          linkLabel="Vai alla diagnosi"
+        />
+        <OfferRow
+          name="Sprint di implementazione"
+          outcome="Un'attività ripetitiva che richiede meno ore, con qualità verificabile."
+          meta="3–6 settimane · da €8.000 a €20.000"
+          description="Arca costruisce il flusso in produzione, lo integra nei canali già usati dall'azienda, lo testa su casi reali e lo consegna al team. Alla fine un referente interno è in grado di mandarlo avanti da solo."
+          href="/workflow-ai"
+          linkLabel="Vai allo sprint"
+        />
+        <OfferRow
+          name="AI privata o locale"
+          outcome="Dati sotto controllo, quando il cloud non basta."
+          meta="Su misura · solo quando serve"
+          description="Per i casi in cui i dati non possono uscire, la spesa ricorrente non ha senso o il vincolo è fisico. La scelta si fa nella diagnosi. Non è il punto di partenza di default."
+          href="/ai-privata-locale"
+          linkLabel="Vai alla pagina"
+        />
+      </div>
+
+      <div class="retainer-row">
+        <div class="retainer-head">
+          <h3>Retainer operativo</h3>
+          <p class="retainer-outcome">Il sistema continua a funzionare e a migliorare.</p>
+        </div>
+        <p class="retainer-meta">€750–2.000 al mese · opzionale</p>
+        <p class="retainer-desc">
+          Revisione delle valutazioni, aggiornamenti quando cambiano modelli e strumenti, piccoli miglioramenti e un
+          incontro di abilitazione ogni tre mesi. Il sistema funziona anche senza.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Come lavora Arca" />
+      <StepList steps={steps} />
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <div class="audience">
+        <div>
+          <h2>Per chi è</h2>
+          <p>
+            L'offerta è pensata per imprese di servizi italiane tra 10 e 150 persone: agenzie, società di
+            consulenza, studi di ingegneria o architettura, software house, società di ricerca e selezione.
+            L'attività che si ripete ogni settimana — proposte, offerte, report, corrispondenza, documenti — occupa
+            personale qualificato. Esiste un decisore disponibile a dedicare due ore a settimana durante lo sprint.
+            L'obiettivo è un sistema che il team sappia usare in autonomia dopo la consegna.
+          </p>
+        </div>
+        <div>
+          <h2>Per chi non è</h2>
+          <ul class="not-for-list">
+            <li>A chi non ha ancora un processo da guardare o non ha un decisore.</li>
+            <li>A chi cerca solo un corso.</li>
+            <li>A chi vuole un agente che scriva ai clienti senza controllo umano.</li>
+            <li>A chi cerca una certificazione di conformità o una consulenza legale.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <div class="case-grid">
+        <div>
+          <SectionHeader title="Un caso in produzione, di cui non è possibile fare il nome" />
+          <p class="case-intro">
+            Un importatore di arredamento su misura. Tre persone. Produzione in Indonesia, magazzino in Italia,
+            clienti in tutta Europa. Il sistema è in produzione e il team lo usa ogni giorno.
+          </p>
+          <p class="case-link"><a class="text-link" href="/casi">Leggi il caso <span aria-hidden="true">→</span></a></p>
+        </div>
+        <ul class="case-facts">
+          {caseFacts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Prezzi" />
+      <div class="price-wrap">
+        <p class="price-intro">I prezzi sono pubblici. Non c'è un listino da chiedere in call.</p>
+        <PriceTable rows={priceRows} />
+        <p class="price-note">
+          La prima domanda di chi contatta Arca è quasi sempre quanto costa: la risposta è qui. Il prezzo esatto
+          dello sprint dipende dalla portata e viene scritto nella proposta, dopo la diagnosi. Se la Camera di
+          Commercio di riferimento ha un bando attivo per la diagnosi AI, il contributo può coprirne l'intero
+          importo: bando e requisiti sono sul sito della Camera.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Domande frequenti" />
+      <Disclosure items={faqs} />
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <p class="eyebrow">Chi è Arca</p>
+      <h2 class="founder-title">Arca è la consulenza AI operativa di Pier.</h2>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Il primo passo è una call di 30 minuti."
+    text="Arca ascolta come lavora il team, dove si perde tempo e se l'AI può avere un ruolo. Se non ha senso, lo dice."
+    primaryLabel="Prenota una call"
+    primaryHref="/contatti"
+    secondaryLabel="Scrivi a info@arca-ai.it"
+    secondaryHref="mailto:info@arca-ai.it"
+  />
 </Base>
+
+<style>
+  .hero-guide-link {
+    font-size: 0.9rem;
+  }
+
+  .proof-strip {
+    padding: var(--sp-2) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .problem-copy {
+    max-width: 72ch;
+  }
+
+  .problem-copy > p {
+    color: var(--muted);
+  }
+
+  .problem-list {
+    margin: var(--sp-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .problem-list li {
+    padding: var(--sp-3) 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.98rem;
+  }
+
+  .problem-list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .offers {
+    max-width: 900px;
+  }
+
+  .retainer-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--sp-5);
+    row-gap: var(--sp-3);
+    max-width: 900px;
+    padding: var(--sp-5) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .retainer-head h3 {
+    font-size: clamp(1.25rem, 2vw, 1.45rem);
+    letter-spacing: -0.025em;
+  }
+
+  .retainer-outcome {
+    margin-top: var(--sp-2);
+    color: var(--navy);
+    font-size: 0.98rem;
+    font-weight: 500;
+  }
+
+  .retainer-meta {
+    padding-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .retainer-desc {
+    grid-column: 1 / -1;
+    max-width: 68ch;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .audience {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--sp-7);
+  }
+
+  .audience h2 {
+    margin-bottom: var(--sp-4);
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+  }
+
+  .audience p {
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .not-for-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .not-for-list li {
+    padding: var(--sp-3) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .not-for-list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: var(--sp-7);
+    align-items: start;
+  }
+
+  .case-intro {
+    max-width: 46ch;
+    color: var(--muted);
+  }
+
+  .case-link {
+    margin-top: var(--sp-5);
+  }
+
+  .case-facts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case-facts li {
+    padding: var(--sp-3) 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+
+  .case-facts li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .price-wrap {
+    max-width: 900px;
+  }
+
+  .price-intro {
+    margin-bottom: var(--sp-5);
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .price-note {
+    margin-top: var(--sp-5);
+    max-width: 68ch;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .founder-title {
+    max-width: 22ch;
+  }
+
+  @media (max-width: 720px) {
+    .retainer-row {
+      grid-template-columns: 1fr;
+    }
+
+    .retainer-meta {
+      padding-top: 0;
+      text-align: left;
+      white-space: normal;
+    }
+
+    .audience,
+    .case-grid {
+      grid-template-columns: 1fr;
+      gap: var(--sp-5);
+    }
+  }
+</style>

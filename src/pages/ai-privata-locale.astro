@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/ui/Hero.astro';
+import Button from '../components/ui/Button.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+
+const whenItMakesSense = [
+  `I dati non possono uscire: contratti, cartelle riservate, valori sensibili`,
+  `Volumi e spesa ricorrente che il cloud rende scomodi`,
+  `Deve funzionare anche senza connessione`,
+  `Incentivi pubblici che premiano l'installazione locale (verifica con il commercialista)`,
+];
+---
+
+<Base
+  title="AI privata e locale — Arca"
+  description="Locale quando serve: dati che non possono uscire, spesa ricorrente, funzionamento offline. Arca progetta l'alternativa solo quando ha senso."
+>
+  <Hero
+    eyebrow="Servizio · AI privata o locale"
+    title="AI privata o locale: dati sotto controllo quando il cloud non basta."
+    lead="Di solito il cloud europeo basta e costa meno. Ma a volte i dati non possono uscire, la spesa ricorrente non ha senso o il vincolo è fisico. In quei casi Arca progetta l'alternativa."
+  >
+    <Button href="/contatti">Prenota una call di 30 minuti</Button>
+  </Hero>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Quando ha senso" />
+      <ul class="detail-list">
+        {whenItMakesSense.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Come si decide" />
+      <p class="body-copy">
+        Nella diagnosi si guardano task, dati e hardware. Poi si sceglie: cloud europeo con pseudoanonimizzazione,
+        ambiente privato o locale. Le ragioni sono scritte nel piano.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Cosa fa Arca" />
+      <p class="body-copy">
+        Architettura e installazione; test di qualità sul materiale dell'azienda; gli stessi cancelli di
+        approvazione; la stessa consegna, con formazione e un referente interno.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Un esempio concreto" />
+      <blockquote class="example-quote">
+        Nell'hub costruito per un cliente in produzione, ogni richiesta all'AI esce pseudoanonimizzata e la chiave
+        di cifratura sta in un KMS europeo. Tutto gira in Europa.
+      </blockquote>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Il primo passo è una call di 30 minuti."
+    text="Arca ascolta come lavora il team, dove si perde tempo e se l'AI può avere un ruolo. Se non ha senso, lo dice."
+    primaryLabel="Prenota una call"
+    primaryHref="/contatti"
+    secondaryLabel="Scrivi a info@arca-ai.it"
+    secondaryHref="mailto:info@arca-ai.it"
+  />
+</Base>
+
+<style>
+  .detail-list {
+    max-width: 72ch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .detail-list li {
+    padding: var(--sp-3) 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.98rem;
+  }
+
+  .detail-list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .body-copy {
+    max-width: 64ch;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .example-quote {
+    max-width: 64ch;
+    margin: 0;
+    padding: var(--sp-2) 0 var(--sp-2) var(--sp-5);
+    border-left: 2px solid var(--gold);
+    color: var(--navy);
+    font-size: 1.08rem;
+    line-height: 1.55;
+  }
+</style>

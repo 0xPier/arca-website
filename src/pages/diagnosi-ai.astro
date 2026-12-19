@@ -1,0 +1,202 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/ui/Hero.astro';
+import Button from '../components/ui/Button.astro';
+import PriceStrip from '../components/ui/PriceStrip.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import StepList from '../components/ui/StepList.astro';
+import Disclosure from '../components/ui/Disclosure.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+
+const deliverables = [
+  `Mappa di due o tre flussi di lavoro, con input, passaggi, responsabili e output`,
+  `Rilievo del tempo speso e dei punti in cui il lavoro si blocca`,
+  `Classifica delle opportunità: impatto, difficoltà, rischio, sensibilità dei dati`,
+  `Un caso d'uso prioritario con business case`,
+  `Il piano di implementazione, con tempi e prerequisiti`,
+  `Call di restituzione di 60 minuti`,
+];
+
+const timeline = [
+  {
+    title: `Settimana 1`,
+    text: `Kickoff, interviste brevi a chi fa il lavoro, raccolta di materiali e esempi reali.`,
+  },
+  {
+    title: `Settimana 2`,
+    text: `Analisi, bozza del piano, call di restituzione.`,
+  },
+];
+
+const excluded = [
+  `Implementazione`,
+  `Formazione del team`,
+  `Integrazioni in produzione`,
+];
+
+const faqs = [
+  {
+    question: `Quanto tempo richiede all'azienda?`,
+    answer: `Circa due o tre ore in tutto: una call di avvio, una o due interviste brevi con chi fa il lavoro, la call di restituzione.`,
+  },
+  {
+    question: `Si può iniziare in piccolo?`,
+    answer: `La diagnosi esiste per questo: costa €3.500, dura una o due settimane e serve a capire se lo sprint ha senso. Se non ha senso, non c'è uno sprint.`,
+  },
+  {
+    question: `Arca lavora con incentivi pubblici?`,
+    answer: `Se la Camera di Commercio di riferimento ha un bando attivo per la diagnosi, Arca spiega come si presenta. Per Transizione 5.0, che premia l'installazione locale, il riferimento è il commercialista: Arca fornisce la descrizione tecnica di cosa è stato installato.`,
+  },
+];
+---
+
+<Base
+  title="Diagnosi AI operativa — Arca"
+  description="Arca mappa i processi ripetitivi di imprese di servizi, misura dove si perde tempo e indica dove l'AI conviene: business case, piano e caso d'uso prioritario. €3.500/€5.000."
+>
+  <Hero
+    eyebrow="Servizio · Diagnosi"
+    title="Diagnosi AI operativa: capire dove l'AI conviene, prima di investire."
+    lead="Prima di costruire qualsiasi cosa, Arca guarda come lavora il team. Mappa le attività che si ripetono, dove si perdono ore e come circolano i dati. Il risultato è un piano eseguibile e una decisione informata."
+  >
+    <Button href="/contatti">Prenota una call di 30 minuti</Button>
+    <a class="text-link" href="/workflow-ai">Vedi lo sprint <span aria-hidden="true">→</span></a>
+  </Hero>
+
+  <div class="strip-wrap">
+    <div class="container">
+      <PriceStrip
+        items={[
+          '€3.500 fino a 30 dipendenti',
+          '€5.000 da 31 a 150',
+          '1–2 settimane',
+          'circa 2–3 ore del tempo dell’azienda',
+        ]}
+      />
+    </div>
+  </div>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Cosa riceve l'azienda" />
+      <ul class="detail-list">
+        {deliverables.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Come si svolge" />
+      <StepList steps={timeline} />
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <h2>Per chi è</h2>
+          <p>
+            Imprese di servizi italiane tra 10 e 150 persone con attività che si ripetono ogni settimana e un
+            decisore disponibile a seguire il lavoro.
+          </p>
+        </div>
+        <div>
+          <h2>Per chi non è</h2>
+          <p>Non è adatta a chi cerca solo un corso, una demo o una certificazione di conformità.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader
+        title="Cosa non comprende"
+        lead="Implementazione, formazione del team e integrazioni in produzione si quotano nello sprint."
+      />
+      <ul class="detail-list">
+        {excluded.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Prezzo e voucher" />
+      <p class="body-copy">
+        La diagnosi costa €3.500 fino a 30 dipendenti e €5.000 da 31 a 150. Se la Camera di Commercio di
+        riferimento ha un bando attivo per la diagnosi AI, il contributo può coprirne l'intero importo: bando e
+        requisiti sono sul sito della Camera.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="container">
+      <SectionHeader title="Domande frequenti" />
+      <Disclosure items={faqs} />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Il primo passo è una call di 30 minuti."
+    text="Arca ascolta come lavora il team, dove si perde tempo e se l'AI può avere un ruolo. Se non ha senso, lo dice."
+    primaryLabel="Prenota una call"
+    primaryHref="/contatti"
+    secondaryLabel="Scrivi a info@arca-ai.it"
+    secondaryHref="mailto:info@arca-ai.it"
+  />
+</Base>
+
+<style>
+  .strip-wrap {
+    padding: var(--sp-4) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .detail-list {
+    max-width: 72ch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .detail-list li {
+    padding: var(--sp-3) 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.98rem;
+  }
+
+  .detail-list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-7);
+  }
+
+  .two-col h2 {
+    margin-bottom: var(--sp-3);
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  }
+
+  .two-col p,
+  .body-copy {
+    max-width: 56ch;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  @media (max-width: 720px) {
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: var(--sp-5);
+    }
+  }
+</style>
