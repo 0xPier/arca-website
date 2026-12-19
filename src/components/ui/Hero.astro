@@ -1,0 +1,68 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  class?: string;
+}
+
+const { eyebrow, title, lead, class: className } = Astro.props;
+---
+
+<section class:list={['page-hero', className]}>
+  <div class="container hero-inner">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead hero-lead">{lead}</p>}
+    <div class="hero-actions">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding: var(--sp-8) 0 var(--sp-7);
+  }
+
+  @media (min-width: 960px) {
+    .page-hero {
+      padding: 104px 0 72px;
+    }
+  }
+
+  .hero-inner {
+    position: relative;
+  }
+
+  h1 {
+    max-width: 22ch;
+  }
+
+  .hero-lead {
+    margin-top: var(--sp-5);
+    max-width: 60ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3) var(--sp-5);
+    margin-top: var(--sp-6);
+  }
+
+  .hero-actions:empty {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .hero-actions {
+      width: 100%;
+    }
+
+    .hero-actions :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

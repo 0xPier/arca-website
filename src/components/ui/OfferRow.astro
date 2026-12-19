@@ -1,0 +1,80 @@
+---
+interface Props {
+  name: string;
+  outcome: string;
+  meta: string;
+  description: string;
+  href: string;
+  linkLabel?: string;
+}
+
+const { name, outcome, meta, description, href, linkLabel = 'Scopri di più' } = Astro.props;
+---
+
+<article class="offer-row">
+  <div class="offer-head">
+    <h3>{name}</h3>
+    <p class="offer-outcome">{outcome}</p>
+  </div>
+  <p class="offer-meta">{meta}</p>
+  <p class="offer-desc">{description}</p>
+  <a class="text-link offer-link" href={href}>{linkLabel} <span aria-hidden="true">→</span></a>
+</article>
+
+<style>
+  .offer-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--sp-5);
+    row-gap: var(--sp-3);
+    padding: var(--sp-5) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .offer-head h3 {
+    font-size: clamp(1.25rem, 2vw, 1.45rem);
+    letter-spacing: -0.025em;
+  }
+
+  .offer-outcome {
+    margin-top: var(--sp-2);
+    color: var(--navy);
+    font-size: 0.98rem;
+    font-weight: 500;
+  }
+
+  .offer-meta {
+    padding-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .offer-desc {
+    grid-column: 1 / -1;
+    max-width: 68ch;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .offer-link {
+    grid-column: 1 / -1;
+    justify-self: start;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 720px) {
+    .offer-row {
+      grid-template-columns: 1fr;
+    }
+
+    .offer-meta {
+      padding-top: 0;
+      text-align: left;
+      white-space: normal;
+    }
+  }
+</style>

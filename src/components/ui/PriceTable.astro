@@ -1,0 +1,111 @@
+---
+interface Row {
+  label: string;
+  price: string;
+  note?: string;
+}
+
+interface Props {
+  rows: Row[];
+  caption?: string;
+}
+
+const { rows, caption = 'Prezzi' } = Astro.props;
+---
+
+<table class="price-table">
+  <caption class="visually-hidden">{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Cosa</th>
+      <th scope="col">Prezzo</th>
+      <th scope="col">Durata</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          <th scope="row">{row.label}</th>
+          <td class="price">{row.price}</td>
+          <td>{row.note}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: var(--sp-4) var(--sp-3) var(--sp-4) 0;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  thead th {
+    padding-top: 0;
+    border-top: 0;
+    color: var(--gold-dark);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  tbody th {
+    font-family: var(--navy);
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 0.98rem;
+  }
+
+  td {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .price {
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 720px) {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+      width: 100%;
+    }
+
+    tr {
+      padding: var(--sp-4) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    tbody th,
+    td {
+      padding: 0 0 var(--sp-1);
+      border: 0;
+    }
+  }
+</style>

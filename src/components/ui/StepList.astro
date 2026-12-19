@@ -1,0 +1,68 @@
+---
+interface Step {
+  title: string;
+  text: string;
+}
+
+interface Props {
+  steps: Step[];
+  class?: string;
+}
+
+const { steps, class: className } = Astro.props;
+---
+
+<ol class:list={['step-list', className]}>
+  {
+    steps.map((step, index) => (
+      <li>
+        <span class="step-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <div>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .step-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: var(--sp-4);
+    padding: var(--sp-5) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .step-num {
+    padding-top: 0.15rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--gold-dark);
+  }
+
+  h3 {
+    font-size: 1.12rem;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin-top: var(--sp-2);
+    max-width: 64ch;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+</style>

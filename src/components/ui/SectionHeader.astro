@@ -1,0 +1,40 @@
+---
+interface Props {
+  label?: string;
+  title: string;
+  lead?: string;
+  id?: string;
+  class?: string;
+}
+
+const { label, title, lead, id, class: className } = Astro.props;
+---
+
+<header id={id} class:list={['section-header', className]}>
+  {label && <p class="eyebrow">{label}</p>}
+  <h2>{title}</h2>
+  {lead && <p class="section-lead">{lead}</p>}
+</header>
+
+<style>
+  .section-header {
+    margin-bottom: var(--sp-6);
+  }
+
+  h2 {
+    max-width: 22ch;
+  }
+
+  .section-lead {
+    margin-top: var(--sp-4);
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  @media (min-width: 960px) {
+    .section-header {
+      margin-bottom: var(--sp-7);
+    }
+  }
+</style>

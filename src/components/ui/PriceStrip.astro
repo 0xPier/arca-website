@@ -1,0 +1,32 @@
+---
+interface Props {
+  items: string[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<ul class:list={['price-strip', className]}>
+  {items.map((item) => <li>{item}</li>)}
+</ul>
+
+<style>
+  .price-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  li + li::before {
+    content: '·';
+    margin: 0 0.65em;
+    color: var(--gold-dark);
+  }
+</style>

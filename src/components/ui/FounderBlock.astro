@@ -1,0 +1,67 @@
+---
+interface Props {
+  name: string;
+  role?: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { name, role, image, imageAlt = '' } = Astro.props;
+---
+
+<section class="founder">
+  {image && <img class="founder-photo" src={image} alt={imageAlt} width="160" height="160" loading="lazy" />}
+  <div>
+    <p class="eyebrow">Chi è Arca</p>
+    <h2>{name}</h2>
+    {role && <p class="founder-role">{role}</p>}
+    <div class="founder-bio">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .founder {
+    display: flex;
+    gap: var(--sp-6);
+    align-items: flex-start;
+  }
+
+  .founder-photo {
+    flex: 0 0 auto;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--line);
+  }
+
+  h2 {
+    max-width: 20ch;
+  }
+
+  .founder-role {
+    margin-top: var(--sp-2);
+    color: var(--gold-dark);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .founder-bio {
+    margin-top: var(--sp-4);
+    max-width: 64ch;
+    color: var(--muted);
+  }
+
+  .founder-bio :global(p + p) {
+    margin-top: var(--sp-3);
+  }
+
+  @media (max-width: 720px) {
+    .founder {
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+  }
+</style>

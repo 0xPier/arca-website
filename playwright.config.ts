@@ -9,7 +9,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4321',
+    command: 'node scripts/serve-dist.mjs',
     port: 4321,
     reuseExistingServer: true,
     timeout: 120_000,

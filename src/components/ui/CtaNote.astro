@@ -1,0 +1,32 @@
+---
+interface Props {
+  href?: string;
+  linkLabel?: string;
+}
+
+const { href = '/contatti', linkLabel = 'Prenota una call di 30 minuti' } = Astro.props;
+---
+
+<section class="cta-note">
+  <a class="text-link" href={href}>{linkLabel} <span aria-hidden="true">→</span></a>
+  <p class="note">Se non ha senso, Arca lo dice. Nessun impegno.</p>
+</section>
+
+<style>
+  .cta-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-2) var(--sp-5);
+    margin-top: var(--sp-7);
+  }
+
+  .text-link {
+    font-weight: 600;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

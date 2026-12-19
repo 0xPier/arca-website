@@ -12,6 +12,7 @@
 - [2026-12-19] COPY TASTE (owner, verbatim): slogan-style hero angles 'all suck and feel AI-written'. The approved register is the existing site voice: blunt, concrete, problem-first — 'ChatGPT aperto in un tab non e un processo', 'AI utile nei processi, non nelle slide'. No abstract nouns, no manifesto tone. s04 must draft in this register.
 
 ## Dead Ends (Do Not Repeat)
+- [2026-12-19] Astro 7 dev/preview daemonize (the CLI process exits immediately), so Playwright webServer cannot launch them. Use node scripts/serve-dist.mjs as the foreground test server (serves dist/ with 404 fallback). Also directory index must set candidate=index.html or Content-Type falls back to octet-stream.
 - [2026-12-19] WeirdMRR recon screens are prepared-not-wired, 0 tracked links, 0 live spend/revenue; do not reuse its TrustMRR/Gumroad low-ticket playbook for high-ticket B2B without adaptation.
 
 ## Recent Decisions
