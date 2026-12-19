@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T12:58:24Z",
+  "updated_at": "2026-12-19T13:03:10Z",
   "slices": [
     {
       "id": "s01-legacy-audit",
@@ -42,7 +42,7 @@
     {
       "id": "s02-market-offer",
       "title": "Synthesize Italian market research into the offer ladder",
-      "status": "todo",
+      "status": "in_progress",
       "priority": 2,
       "risk": "medium",
       "mode": "human-review",
@@ -58,18 +58,30 @@
       ],
       "acceptance": "One ICP, one primary CTA, diagnostic/sprint/retainer bands with rationale, competitor matrix with dated sources; owner approves before implementation.",
       "notes": "",
-      "attempts": 0,
+      "attempts": 2,
       "max_attempts": 3,
-      "last_verify": null,
+      "last_verify": {
+        "status": "passed",
+        "passed": true,
+        "failed_cmd": "",
+        "attempts": 2,
+        "max_attempts": 3,
+        "timestamp": "2026-12-19T13:03:10Z",
+        "log_path": ".loops/runs/20261219-140309-s02-market-offer.log",
+        "warnings": [],
+        "circuit_breaker": false,
+        "tail": "=== loopctl verify: s02-market-offer (2026-12-19T13:03:09Z) ===\nTitle: Synthesize Italian market research into the offer ladder\n\n--- [slice] $ test -f .loops/research/market-synthesis.md && test -f .loops/research/offer-ladder.md && grep -q '## Pricing Hypotheses' .loops/research/offer-ladder.md ---\n--- exit=0 (0.0s) ---\n\n--- [baseline] $ node --check api/checkout.js && node --check api/download.js && node -e \"require('stripe')\" ---\n--- exit=0 (0.1s) ---\n"
+      },
       "commit": null,
       "summary": "",
       "blocker": "",
-      "created_at": "2026-12-19T12:51:32Z"
+      "created_at": "2026-12-19T12:51:32Z",
+      "started_at": "2026-12-19T12:58:24Z"
     },
     {
       "id": "s03-claims-registry",
       "title": "Build the public claims registry from real client evidence",
-      "status": "todo",
+      "status": "done",
       "priority": 3,
       "risk": "high",
       "mode": "human-review",
@@ -99,11 +111,12 @@
         "circuit_breaker": false,
         "tail": "=== loopctl verify: s03-claims-registry (2026-12-19T12:58:24Z) ===\nTitle: Build the public claims registry from real client evidence\n\n--- [slice] $ test -f .loops/research/claims-registry.json && grep -q 'casa del rattan' .loops/research/claims-registry.json ---\n--- exit=0 (0.0s) ---\n\n--- [baseline] $ node --check api/checkout.js && node --check api/download.js && node -e \"require('stripe')\" ---\n--- exit=0 (0.1s) ---\n"
       },
-      "commit": null,
-      "summary": "",
+      "commit": "527dde7",
+      "summary": "Claims registry v1.1: CDRCRM confirmed LIVE, case ships anonymized, all 8 repo-verified proof points approved for generic public phrasing, anonymized-case slots pending owner artifacts, 3 claim classes excluded",
       "blocker": "",
       "created_at": "2026-12-19T12:51:32Z",
-      "started_at": "2026-12-19T12:53:01Z"
+      "started_at": "2026-12-19T12:53:01Z",
+      "completed_at": "2026-12-19T12:58:24Z"
     },
     {
       "id": "s04-ia-copy-design",
