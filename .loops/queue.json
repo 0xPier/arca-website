@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T13:03:10Z",
+  "updated_at": "2026-12-19T13:47:09Z",
   "slices": [
     {
       "id": "s01-legacy-audit",
@@ -42,7 +42,7 @@
     {
       "id": "s02-market-offer",
       "title": "Synthesize Italian market research into the offer ladder",
-      "status": "in_progress",
+      "status": "done",
       "priority": 2,
       "risk": "medium",
       "mode": "human-review",
@@ -72,11 +72,12 @@
         "circuit_breaker": false,
         "tail": "=== loopctl verify: s02-market-offer (2026-12-19T13:03:09Z) ===\nTitle: Synthesize Italian market research into the offer ladder\n\n--- [slice] $ test -f .loops/research/market-synthesis.md && test -f .loops/research/offer-ladder.md && grep -q '## Pricing Hypotheses' .loops/research/offer-ladder.md ---\n--- exit=0 (0.0s) ---\n\n--- [baseline] $ node --check api/checkout.js && node --check api/download.js && node -e \"require('stripe')\" ---\n--- exit=0 (0.1s) ---\n"
       },
-      "commit": null,
-      "summary": "",
+      "commit": "649fcf6",
+      "summary": "Market synthesis + offer ladder approved: two-tier voucher-aligned diagnostic EUR3.5k/5k, sprint EUR8-20k, retainer EUR750-2k/mo; hero copy routed to s04 in blunt non-slogan register",
       "blocker": "",
       "created_at": "2026-12-19T12:51:32Z",
-      "started_at": "2026-12-19T12:58:24Z"
+      "started_at": "2026-12-19T12:58:24Z",
+      "completed_at": "2026-12-19T13:03:10Z"
     },
     {
       "id": "s03-claims-registry",
@@ -121,7 +122,7 @@
     {
       "id": "s04-ia-copy-design",
       "title": "Approve IA, copy direction, and design system",
-      "status": "todo",
+      "status": "in_progress",
       "priority": 4,
       "risk": "high",
       "mode": "human-review",
@@ -139,13 +140,25 @@
       ],
       "acceptance": "Mobile+desktop wireframes for all pages, hero copy drafted in Italian, color/type/component tokens defined, Stack Finder interaction spec'd; owner sign-off (Gate A) recorded.",
       "notes": "",
-      "attempts": 0,
+      "attempts": 5,
       "max_attempts": 3,
-      "last_verify": null,
+      "last_verify": {
+        "status": "passed",
+        "passed": true,
+        "failed_cmd": "",
+        "attempts": 5,
+        "max_attempts": 3,
+        "timestamp": "2026-12-19T13:47:09Z",
+        "log_path": ".loops/runs/20261219-144709-s04-ia-copy-design.log",
+        "warnings": [],
+        "circuit_breaker": false,
+        "tail": "=== loopctl verify: s04-ia-copy-design (2026-12-19T13:47:09Z) ===\nTitle: Approve IA, copy direction, and design system\n\n--- [slice] $ test -f .loops/research/ia-wireframes.md && test -f .loops/research/copy-direction.md && test -f .loops/research/design-system.md ---\n--- exit=0 (0.0s) ---\n\n--- [baseline] $ node --check api/checkout.js && node --check api/download.js && node -e \"require('stripe')\" ---\n--- exit=0 (0.1s) ---\n"
+      },
       "commit": null,
       "summary": "",
       "blocker": "",
-      "created_at": "2026-12-19T12:51:32Z"
+      "created_at": "2026-12-19T12:51:32Z",
+      "started_at": "2026-12-19T13:14:39Z"
     },
     {
       "id": "s05-platform-oracle",
