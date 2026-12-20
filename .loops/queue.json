@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T13:55:53Z",
+  "updated_at": "2026-12-19T13:56:22Z",
   "slices": [
     {
       "id": "s01-legacy-audit",
@@ -258,7 +258,7 @@
     {
       "id": "s07-conversion-pages",
       "title": "Write homepage and three service pages against the approved copy",
-      "status": "in_progress",
+      "status": "done",
       "priority": 7,
       "risk": "high",
       "mode": "human-review",
@@ -293,11 +293,12 @@
         "circuit_breaker": false,
         "tail": "14:55:51 [build] directory: /Users/1kpier/Code/arca-website/dist/\n14:55:51 [build] adapter: @astrojs/vercel\n14:55:51 [build] Collecting build info...\n14:55:51 [build] ✓ Completed in 41ms.\n14:55:51 [build] Building static entrypoints...\n14:55:51 [vite] ✓ built in 80ms\n14:55:51 [vite] ✓ built in 8ms\n14:55:51 [build] Rearranging server assets...\n\n generating static routes \n14:55:52   ├─ /404.html (+5ms) \n14:55:52   ├─ /ai-privata-locale/index.html (+2ms) \n14:55:52   ├─ /contatti/index.html (+1ms) \n14:55:52   ├─ /diagnosi-ai/index.html (+2ms) \n14:55:52   ├─ /workflow-ai/index.html (+1ms) \n14:55:52   ├─ /index.html (+2ms) \n14:55:52 ✓ Completed in 19ms.\n\n14:55:52 [build] ✓ Completed in 125ms.\n14:55:52 [@astrojs/vercel] Copying static files to .vercel/output/static\n14:55:52 [build] 6 page(s) built in 173ms\n14:55:52 [build] Complete!\n--- exit=0 (0.5s) ---\n\n--- [slice] $ npx playwright test tests/e2e/conversion.spec.ts ---\n\nRunning 5 tests using 5 workers\n\n  ✓  2 [chromium] › tests/e2e/conversion.spec.ts:89:3 › conversion pages › mobile homepage does not overflow horizontally and keeps the sticky CTA (162ms)\n  ✓  3 [chromium] › tests/e2e/conversion.spec.ts:4:3 › conversion pages › homepage: primary CTA is above the fold and leads to the contact page (182ms)\n  ✓  5 [chromium] › tests/e2e/conversion.spec.ts:75:3 › conversion pages › contact page: qualification form, next steps, no sticky CTA (185ms)\n  ✓  4 [chromium] › tests/e2e/conversion.spec.ts:45:3 › conversion pages › service pages render their approved offer (237ms)\n  ✓  1 [chromium] › tests/e2e/conversion.spec.ts:18:3 › conversion pages › homepage: services, transparent pricing, anonymized case and FAQ are rendered (244ms)\n\n  5 passed (771ms)\n--- exit=0 (1.2s) ---\n\n--- [baseline] $ node --check api/checkout.js && node --check api/download.js && node -e \"require('stripe')\" ---\n--- exit=0 (0.1s) ---\n"
       },
-      "commit": null,
-      "summary": "",
+      "commit": "af0b5b9",
+      "summary": "Approved conversion pages live in code: homepage (outcome-first hero, 3 offers, method, per-chi, anonymized case, public prices, 8 FAQs), diagnosi/workflow/ai-privata service pages, contact qualification form; 5/5 conversion + 9/9 e2e green, no EUR30 checkout",
       "blocker": "",
       "created_at": "2026-12-19T12:51:32Z",
-      "started_at": "2026-12-19T13:54:03Z"
+      "started_at": "2026-12-19T13:54:03Z",
+      "completed_at": "2026-12-19T13:56:22Z"
     },
     {
       "id": "s08-case-studies",
